@@ -1,0 +1,13 @@
+## 1.0.0 (2026-12-18)
+
+### ✨ New Features
+
+* **connect:** migrate ytm-connect to morphe-patches-template structure ([e9e8fe1](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/e9e8fe1eada6c8b4371422d632e74cbec3ba9342))
+
+### 🐛 Bug Fixes
+
+* **ci:** add mavenCentral to pluginManagement repositories ([f988e9b](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/f988e9bd8b714e292833471f0c5350e5098b14d4))
+* **ci:** include patches subproject in settings.gradle.kts ([922f004](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/922f00454cec2dc21859b6abdb2743acea890a6d))
+* **ci:** remove signing config requiring MORPHE_SIGNING_KEY and morphe-signing.pub ([4b33ee7](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/4b33ee7a58f35bf11c692ed3ba02d8c4f0917140))
+* **ci:** use :patches:generatePatchesList task path ([7998acb](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/7998acbaf9b17b6445282daafdacf12eb00e6405))
+* **readme:** use raw.githubusercontent.com link for Add to Morphe button ([2adbd4a](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/2adbd4aaf274f388b581585630c69901d805a846))
