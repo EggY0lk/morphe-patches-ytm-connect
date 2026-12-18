@@ -1,18 +1,16 @@
-# 👋🧩 Morphe Patches template
+# 👋🧩 YouTube Music Connect
 
-Template repository for Morphe Patches.
+Patches for YouTube Music to enable Spotify Connect-style remote playback control via Pear Desktop on your LAN.
 
 ## ❓ About
 
-Patches for apps I like.
+YouTube Music Connect patches the YouTube Music app to discover Pear Desktop players on your LAN and remote-control playback, queue and volume — no separate app needed. The connect UI appears as a floating button overlay on top of YouTube Music.
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
+## How to use these patches
 
-### How to use these patches
+Click the button below, or manually add this repo url to Morphe Manager: https://github.com/EggY0lk/morphe-patches-ytm-connect
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
-
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
+<a href="https://morphe.software/add-source?github=EggY0lk/morphe-patches-ytm-connect&name=YouTube%20Music%20Connect">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
@@ -21,12 +19,12 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 <!-- PATCHES_START -->
 
 <!-- Do not modify this section by hand. The patch list is generated when release.yml creates a new release.
-     
-     This section shows one row for each app. The details of each patch are in PATCHES.md,
-     which is generated at the same time.
-
-     If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END 
-     comment blocks entirely. -->
+    
+    This section shows one row for each app. The details of each patch are in PATCHES.md,
+    which is generated at the same time.
+    
+    If you wish to manually keep this list updated then remove the PATCHES_START and PATCHES_END 
+    comment blocks entirely. -->
 
 #### A list of your patches will automatically be shown here after your first patches release is created.
 
@@ -37,18 +35,16 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 To start using this template, follow these steps:
 
 1. [Setup](https://github.com/MorpheApp/morphe-documentation/blob/main/docs/morphe-development/README.md) your development environment.
-2. [Create a new repository using this template](https://github.com/new?template_name=morphe-patches-template&template_owner=MorpheApp). Select create a new repository, and **enable 'Include all branches'** 
-3. Enable "Allow GitHub Actions to create and approve pull requests" in your repo Settings > Actions > General > Workflow permissions
-4. Update the [build.gradle.kts](patches/build.gradle.kts) file (Specifically, the 
+2. Update the [build.gradle.kts](patches/build.gradle.kts) file (Specifically, the 
    [group of the project](patches/build.gradle.kts#L1), and the [About](patches/build.gradle.kts#L6-L11))
-5. Update the [README.md](README.md) file to be specific of your repo, and update the links in the [issue templates](.github/ISSUE_TEMPLATE).
-6. Choose a name for your patches project. Keep in mind you must use a name that does not 
+3. Update the [README.md](README.md) file to be specific of your repo, and update the links in the [issue templates](.github/ISSUE_TEMPLATE).
+4. Choose a name for your patches project. Keep in mind you must use a name that does not 
    imply authorship by the Morphe open source project. If unsure, then simply name these
    patches after yourself ("UserXYZ Morphe patches"). See the [NOTICE](NOTICE) for details. 
-7. (Optional): Add `patches-bundle.png` to the project if you want a custom icon to show in
+5. (Optional): Add `patches-bundle.png` to the project if you want a custom icon to show in
    Morphe Manager instead of your GitHub profile avatar.
-8. (Optional): Set `INCLUDE_APP_ICONS = True` in [generate_patches_readme.py](.github/scripts/generate_patches_readme.py) to show app icons in the generated patches list.
-9. (Optional): Sign your releases, so Morphe Manager refuses a release that was changed or swapped after you published it:
+6. (Optional): Set `INCLUDE_APP_ICONS = True` in [generate_patches_readme.py](.github/scripts/generate_patches_readme.py) to show app icons in the generated patches list.
+7. (Optional): Sign your releases, so Morphe Manager refuses a release that was changed or swapped after you published it:
    1. Run `./gradlew generateSigningKey`. It creates `morphe-signing.pub` and `morphe-signing.key`.
    2. Commit `morphe-signing.pub`. Never commit `morphe-signing.key`, it is already ignored by git.
    3. Add the content of `morphe-signing.key` as the `MORPHE_SIGNING_KEY` secret in your repo
@@ -57,7 +53,7 @@ To start using this template, follow these steps:
    Every release is signed from then on. If you lose the key or it leaks, create a new one the same way;
    users then have to confirm the new key in Morphe Manager before they get your next release.
 
-10. Set up [AI issue triage](#-ai-issue-triage), or turn it off.
+8. Set up [AI issue triage](#-ai-issue-triage), or turn it off.
 
 🎉 You are now ready to start creating patches!
 
@@ -85,9 +81,8 @@ To develop and release your Patches using this template:
 - Do not manually edit or manually commit any generated files such as: `patches-list.json`,
   `patches-bundle.json`, `PATCHES.md`, `CHANGELOG.md`.  These files will be automatically updated by `release.yml`.
 - Do not force push any semantic release commits as that will break all future releases.
-  If you need to fix a broken release, it's always easiest to create a new release instead of 
+  If you need to fix a broken release, it's always easiest to create a new release instead of
   fixing an existing release.
-
 
 ## 🤖 AI issue triage
 
@@ -131,9 +126,8 @@ To triage an issue again, such as after a failed run, use Actions > Issue triage
   for training. Your OpenRouter [privacy settings](https://openrouter.ai/settings/privacy) must allow the
   providers of the free models.
 
-
 <!-- The patches end tag is intentionally placed here so the first release will clean up 
-     this readme of all developer instructions above. -->
+    this readme of all developer instructions above. -->
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally
@@ -147,4 +141,4 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+YouTube Music Connect patches are licensed under the [GNU General Public License v3.0](LICENSE).
