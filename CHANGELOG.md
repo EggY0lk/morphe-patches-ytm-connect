@@ -1,3 +1,9 @@
+## [1.0.5](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.4...v1.0.5) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **ci:** simplify ConnectManager and ConnectForegroundService to basic Java/Android APIs ([db050d8](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/db050d826c424d386afff37e5ea9e228641f3601))
+
 ## [1.0.4](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.3...v1.0.4) (2026-12-18)
 
 ### 🐛 Bug Fixes
