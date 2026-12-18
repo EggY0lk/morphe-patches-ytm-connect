@@ -1,3 +1,9 @@
+## [1.0.12-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.11...v1.0.12-dev.1) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **ci:** merge patches from patches-list.json into patches-bundle.json after changelog ([e66e881](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/e66e8818af6ca2cd187ff0eb8e39158f81c51c2c))
+
 ## [1.0.11](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.10...v1.0.11) (2026-12-18)
 
 ### 🐛 Bug Fixes
