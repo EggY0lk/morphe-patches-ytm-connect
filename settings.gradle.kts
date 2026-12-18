@@ -1,5 +1,7 @@
 rootProject.name = "morphe-patches-ytm-connect"
 
+include(":patches")
+
 pluginManagement {
     repositories {
         gradlePluginPortal()
