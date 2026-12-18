@@ -807,4 +807,14 @@ public class ConnectManager {
         DatagramSocket s = discoverSocket;
         if (s != null) { s.close(); discoverSocket = null; }
     }
+
+    /** Holds a single ConnectManager instance bound to the application context. */
+    public static class ConnectManagerHolder {
+        private static ConnectManager instance;
+
+        public static ConnectManager get(Context c) {
+            if (instance == null) instance = new ConnectManager(c.getApplicationContext());
+            return instance;
+        }
+    }
 }
