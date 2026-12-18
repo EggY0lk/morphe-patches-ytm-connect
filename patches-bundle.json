@@ -1,36 +1,7 @@
 {
-  "created_at": "2026-12-18T14:37:49",
-  "description": "## [1.0.10](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.9...v1.0.10) (2026-12-18)\\n\\n### 🐛 Bug Fixes\\n\\n* **ci:** fix .releaserc JSON syntax error ([3cfc742](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/3cfc742966e0332c51c80c2429fecc349cebb55c))\\n* **ci:** fix prepareCmd JSON escaping (actual newlines instead of backslash-n) ([3c4aa2d](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/3c4aa2d4614691fd287bae9e179412fdb624b1ae))\\n* **ci:** fix prepareCmd shell escaping with actual backslash-n for line continuation ([732617c](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/732617c4fc14fb62eedd63f7799fb31eefea5290))\\n* **ci:** put prepareCmd on single JSON line to avoid shell line continuation issues ([419fd5e](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/419fd5e6ffcd8a1acabf5a2564f5906bdbe42759))\\n* **ci:** remove failing successCmd git push, add patches-bundle.json to git assets ([43b6023](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/43b6023f0f712356c80952b73178615d6b35face))",
-  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.0.10/patches-1.0.10.mpp",
+  "created_at": "2026-12-18T14:54:06",
+  "description": "## [1.0.11](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.10...v1.0.11) (2026-12-18)\n\n### 🐛 Bug Fixes\n\n* **patches:** add patches array to patches-bundle.json so Morphe Manager can load patches ([23207f5](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/23207f582a21b918cc2a627258c128a2e04504ff))\n* **readme:** use morphe.software/add-source link for Add to Morphe button ([82505b3](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/82505b33c68c1ddce8c166969b214d57a63eff44))",
+  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.0.11/patches-1.0.11.mpp",
   "signature_download_url": "",
-  "version": "1.0.10",
-  "patches": [
-    {
-      "name": "YouTube Music Connect",
-      "description": "Discover Pear Desktop players on the LAN and remote-control playback, queue and volume. Requires the YouTube Music Connect host plugin on the desktop. by EggY0lk",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.youtube.music",
-          "name": "YouTube Music",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#000000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    }
-  ]
+  "version": "1.0.11"
 }

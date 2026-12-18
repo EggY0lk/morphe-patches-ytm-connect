@@ -1,3 +1,10 @@
+## [1.0.11](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.10...v1.0.11) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **patches:** add patches array to patches-bundle.json so Morphe Manager can load patches ([23207f5](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/23207f582a21b918cc2a627258c128a2e04504ff))
+* **readme:** use morphe.software/add-source link for Add to Morphe button ([82505b3](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/82505b33c68c1ddce8c166969b214d57a63eff44))
+
 ## [1.0.10](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.9...v1.0.10) (2026-12-18)
 
 ### 🐛 Bug Fixes
