@@ -1,3 +1,9 @@
+## [1.0.7](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.6...v1.0.7) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **ci:** add ConnectManagerHolder to ConnectManager class ([9e38849](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/9e388493fd360363526cbf00bd6b697d80535231))
+
 ## [1.0.6](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.5...v1.0.6) (2026-12-18)
 
 ### 🐛 Bug Fixes
