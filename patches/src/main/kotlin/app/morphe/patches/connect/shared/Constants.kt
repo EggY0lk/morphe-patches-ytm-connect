@@ -9,7 +9,7 @@ object Constants {
         name = "YouTube Music",
         packageName = "com.google.android.apps.youtube.music",
         apkFileType = ApkFileType.APK,
-        appIconColor = 0xFF000000.toInt(),
+        appIconColor = 0x000000,
         targets = listOf(
             AppTarget(
                 version = null,
