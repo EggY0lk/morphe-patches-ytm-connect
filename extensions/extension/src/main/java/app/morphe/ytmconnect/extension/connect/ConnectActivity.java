@@ -1,6 +1,5 @@
 package app.morphe.ytmconnect.extension.connect;
 
-import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
@@ -241,14 +240,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
             public void onStopTrackingTouch(SeekBar bar) {
             }
         });
-
-        // Android 13+: notification permission is required for the foreground service channel.
-        if (Build.VERSION.SDK_INT >= 33
-                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},
-                    REQUEST_NOTIFICATION_PERMISSION);
-        }
 
         // Auto-connect to the saved device and keep the socket alive via the foreground service.
         if (manager.isEnabled() && manager.hasLastDevice()) {
