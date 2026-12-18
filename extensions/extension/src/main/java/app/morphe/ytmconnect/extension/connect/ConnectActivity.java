@@ -20,8 +20,6 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -65,7 +63,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     private static final int REQUEST_NOTIFICATION_PERMISSION = 1001;
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         // ---- Build the UI entirely in code (no layout resource, no R class) ----
