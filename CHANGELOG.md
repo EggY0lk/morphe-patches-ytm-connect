@@ -1,3 +1,9 @@
+## [1.0.6](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.5...v1.0.6) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **ci:** set compileSdk 33 for NotificationChannel API ([67bb168](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/67bb1686af83d61c4e0878de3650686efe79f8ca))
+
 ## [1.0.5](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.4...v1.0.5) (2026-12-18)
 
 ### 🐛 Bug Fixes
