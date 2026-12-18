@@ -38,17 +38,15 @@
         "releaseJson": {
           "path": "patches-bundle.json",
           "downloadUrlTemplate": "https://${host}/${owner}/${repo}/releases/download/v${version}/patches-${version}.mpp",
-          "signatureUrlTemplate": "",
-          "publicKeyPath": "morphe-signing.pub"
+          "signatureUrlTemplate": ""
         }
-      }
-    ],
+      }],
     "gradle-semantic-release-plugin",
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "./gradlew generatePatchesList \
-          && jq '.version=\"${nextRelease.version}\"' patches-list.json > patches-list.json.tmp && mv patches-list.json.tmp patches-list.json \
+        "prepareCmd": "./gradlew generatePatchesList \\
+          && jq '.version=\"${nextRelease.version}\"' patches-list.json > patches-list.json.tmp && mv patches-list.json.tmp patches-list.json \\
           && python3 .github/scripts/generate_patches_readme.py $GITHUB_REPOSITORY $GITHUB_REF_NAME patches-list.json README.md"
       }
     ],
@@ -79,9 +77,9 @@
     [
       "@semantic-release/exec",
       {
-        "successCmd": "git add patches-bundle.json \
-          && git commit -m \"chore: Publish v${nextRelease.version} in patches-bundle.json [skip ci]\" \
-          && git pull --rebase --autostash origin ${branch.name} \
+        "successCmd": "git add patches-bundle.json \\
+          && git commit -m \"chore: Publish v${nextRelease.version} in patches-bundle.json [skip ci]\" \\
+          && git pull --rebase --autostash origin ${branch.name} \\
           && git push origin HEAD:${branch.name}"
       }
     ]
