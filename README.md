@@ -8,9 +8,9 @@ YouTube Music Connect patches the YouTube Music app to discover Pear Desktop pla
 
 ## How to use these patches
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/EggY0lk/morphe-patches-ytm-connect
+Click the button below, or manually add this repo url to Morphe Manager: https://raw.githubusercontent.com/EggY0lk/morphe-patches-ytm-connect/main/patches-bundle.json
 
-<a href="https://morphe.software/add-source?github=EggY0lk/morphe-patches-ytm-connect&name=YouTube%20Music%20Connect">
+<a href="https://raw.githubusercontent.com/EggY0lk/morphe-patches-ytm-connect/main/patches-bundle.json">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
