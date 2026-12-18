@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.1...v1.0.2) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **ci:** add android.Manifest import, use compileSdk 33 ([6d1835b](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/6d1835b6d99a2741562f3ed6859052eb79707958))
+
 ## [1.0.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.0...v1.0.1) (2026-12-18)
 
 ### 🐛 Bug Fixes
