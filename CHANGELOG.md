@@ -1,3 +1,9 @@
+## [1.0.3](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.2...v1.0.3) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **ci:** remove androidx.annotation.Nullable import and annotation ([428e6be](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/428e6be004897c854332a7cb0fe343db392c58a5))
+
 ## [1.0.2](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.1...v1.0.2) (2026-12-18)
 
 ### 🐛 Bug Fixes
