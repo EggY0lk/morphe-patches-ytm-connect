@@ -108,9 +108,9 @@ public class ConnectForegroundService extends Service {
                 .setContentTitle("YouTube Music Connect")
                 .setContentText(currentTrackTitle != null ? currentTrackTitle : "Disconnected")
                 .setSmallIcon(android.R.drawable.ic_media_play)
-                .addAction(prevPending, "Prev", null)
-                .addAction(togglePending, "Play/Pause", null)
-                .addAction(nextPending, "Next", null)
+                .addAction(android.R.drawable.ic_media_previous, "Prev", prevPending)
+                .addAction(android.R.drawable.ic_media_play, "Play/Pause", togglePending)
+                .addAction(android.R.drawable.ic_media_next, "Next", nextPending)
                 .setOngoing(true)
                 .build();
 
