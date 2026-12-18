@@ -1,3 +1,13 @@
+## [1.0.10](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.9...v1.0.10) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **ci:** fix .releaserc JSON syntax error ([3cfc742](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/3cfc742966e0332c51c80c2429fecc349cebb55c))
+* **ci:** fix prepareCmd JSON escaping (actual newlines instead of backslash-n) ([3c4aa2d](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/3c4aa2d4614691fd287bae9e179412fdb624b1ae))
+* **ci:** fix prepareCmd shell escaping with actual backslash-n for line continuation ([732617c](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/732617c4fc14fb62eedd63f7799fb31eefea5290))
+* **ci:** put prepareCmd on single JSON line to avoid shell line continuation issues ([419fd5e](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/419fd5e6ffcd8a1acabf5a2564f5906bdbe42759))
+* **ci:** remove failing successCmd git push, add patches-bundle.json to git assets ([43b6023](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/43b6023f0f712356c80952b73178615d6b35face))
+
 ## [1.0.9](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.8...v1.0.9) (2026-12-18)
 
 ### 🐛 Bug Fixes
