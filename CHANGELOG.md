@@ -1,3 +1,9 @@
+## [1.0.9](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.8...v1.0.9) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **ci:** use 0xRRGGBB format for appIconColor (no alpha channel) ([aee49e0](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/aee49e096ace17c718fed390e54c9fc17171b1ac))
+
 ## [1.0.8](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.7...v1.0.8) (2026-12-18)
 
 ### 🐛 Bug Fixes
