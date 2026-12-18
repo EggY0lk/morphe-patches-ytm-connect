@@ -4,7 +4,7 @@ extension {
 
 android {
     namespace = "app.morphe.ytmconnect.extension"
-    compileSdk = 34
+    compileSdk = 33
 
     defaultConfig {
         minSdk = 26
