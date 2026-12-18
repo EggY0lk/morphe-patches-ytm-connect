@@ -1,3 +1,9 @@
+## [1.0.4](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.3...v1.0.4) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **ci:** simplify extension code for template compatibility ([c99a381](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/c99a3815e06d84a57ff3603526f7bf9210abfcaf))
+
 ## [1.0.3](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.2...v1.0.3) (2026-12-18)
 
 ### 🐛 Bug Fixes
