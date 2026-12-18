@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.0...v1.0.1) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **ci:** add compileSdk to extension build.gradle.kts, fix addAction arg order ([3cfcbaf](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/3cfcbafe4b48f08c67254355d3df494804b4576a))
+
 ## 1.0.0 (2026-12-18)
 
 ### ✨ New Features
