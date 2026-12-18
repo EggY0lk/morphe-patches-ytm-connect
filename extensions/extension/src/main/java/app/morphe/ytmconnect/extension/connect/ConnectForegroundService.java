@@ -3,7 +3,6 @@ package app.morphe.ytmconnect.extension.connect;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
@@ -12,18 +11,8 @@ import android.os.PowerManager;
 import android.util.Log;
 
 /**
- * Foreground service that keeps the YouTube Music Connect HTTP API client alive while the app is in the
- * background. Holds a {@link PowerManager#PARTIAL_WAKE_LOCK} so the connection survives doze.
- * <p>
- * Actions:
- * <ul>
- *   <li>{@link #ACTION_START_CONNECT} — read the saved device from prefs and connect.</li>
- *   <li>{@link #ACTION_TOGGLE} / {@link #ACTION_NEXT} / {@link #ACTION_PREVIOUS} — forward media keys.</li>
- *   <li>{@link #ACTION_STOP} — disconnect, release the wake lock, stop the service.</li>
- * </ul>
- * <p>
- * Started/stopped by ConnectActivity / install task (separate). Reads the saved device from the
- * same {@code app.morphe.ytmconnect.prefs} file that {@link ConnectManager} uses.
+ * Foreground service that keeps the YouTube Music Connect HTTP API client alive while the app is in
+ * the background. Holds a {@link PowerManager#PARTIAL_WAKE_LOCK} so the connection survives doze.
  */
 public class ConnectForegroundService extends Service {
 
@@ -43,7 +32,6 @@ public class ConnectForegroundService extends Service {
 
     private ConnectManager manager;
     private PowerManager.WakeLock wakeLock;
-    private String currentTrackTitle = null;
 
     public static void start(Context context) {
         Intent intent = new Intent(context, ConnectForegroundService.class);
@@ -88,32 +76,12 @@ public class ConnectForegroundService extends Service {
             wakeLock.acquire(10 * 60 * 1000);
         }
 
-        // Build notification with playback controls.
-        Intent toggleIntent = new Intent(this, ConnectForegroundService.class);
-        toggleIntent.setAction(ACTION_TOGGLE);
-        PendingIntent togglePending = PendingIntent.getService(this, 1, toggleIntent,
-                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-
-        Intent nextIntent = new Intent(this, ConnectForegroundService.class);
-        nextIntent.setAction(ACTION_NEXT);
-        PendingIntent nextPending = PendingIntent.getService(this, 2, nextIntent,
-                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-
-        Intent prevIntent = new Intent(this, ConnectForegroundService.class);
-        prevIntent.setAction(ACTION_PREVIOUS);
-        PendingIntent prevPending = PendingIntent.getService(this, 3, prevIntent,
-                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-
         Notification notification = new Notification.Builder(this, CHANNEL_ID)
                 .setContentTitle("YouTube Music Connect")
-                .setContentText(currentTrackTitle != null ? currentTrackTitle : "Disconnected")
+                .setContentText("Disconnected")
                 .setSmallIcon(android.R.drawable.ic_media_play)
-                .addAction(android.R.drawable.ic_media_previous, "Prev", prevPending)
-                .addAction(android.R.drawable.ic_media_play, "Play/Pause", togglePending)
-                .addAction(android.R.drawable.ic_media_next, "Next", nextPending)
                 .setOngoing(true)
                 .build();
-
         startForeground(NOTIFICATION_ID, notification);
     }
 
@@ -161,9 +129,9 @@ public class ConnectForegroundService extends Service {
                     CHANNEL_ID, "YouTube Music Connect",
                     NotificationManager.IMPORTANCE_LOW);
             channel.setDescription("Controls YouTube Music playback via Pear Desktop");
-            NotificationManager manager = getSystemService(NotificationManager.class);
-            if (manager != null) {
-                manager.createNotificationChannel(channel);
+            NotificationManager notificationManager = getSystemService(NotificationManager.class);
+            if (notificationManager != null) {
+                notificationManager.createNotificationChannel(channel);
             }
         }
     }
