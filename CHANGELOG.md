@@ -1,3 +1,9 @@
+## [1.0.8](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.7...v1.0.8) (2026-12-18)
+
+### 🐛 Bug Fixes
+
+* **ci:** cast 0xFF000000 toInt() for appIconColor Int parameter ([097f2ff](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/097f2ff467360fcc79922706bf753a163e1022e2))
+
 ## [1.0.7](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.6...v1.0.7) (2026-12-18)
 
 ### 🐛 Bug Fixes
