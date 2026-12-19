@@ -17,8 +17,8 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-import android.media.session.PlaybackStateCompat;
-import android.support.v4.media.MediaMetadataCompat;
+import androidx.media.session.MediaMetadataCompat;
+import androidx.media.session.PlaybackStateCompat;
 
 import java.util.ArrayList;
 import java.util.List;
