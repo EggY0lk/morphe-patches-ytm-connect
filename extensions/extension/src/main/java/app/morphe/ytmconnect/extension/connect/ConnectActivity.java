@@ -2,6 +2,7 @@ package app.morphe.ytmconnect.extension.connect;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -424,7 +425,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     public void onVideoChanged(ConnectManager.PlayerState.Song song) {
         if (song != null && song.videoId != null && !syncedToPhone) {
             syncedToPhone = true;
-            loadVideoOnPhone(song.videoId, song.position != null ? song.position : 0);
+            loadVideoOnPhone(song.videoId, 0);
         }
     }
 
