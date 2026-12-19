@@ -1,3 +1,10 @@
+## [1.0.16](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.15...v1.0.16) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **build:** add missing Intent import, fix song.position reference ([69122e1](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/69122e1b40d60f010937a3f79d14d5b7765081c8))
+* **sync:** auto-load desktop's current video on phone when connecting ([0358266](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/0358266fdf5b7d5c14f2e44be3c2dbdea2db8c22))
+
 ## [1.0.15](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.14...v1.0.15) (2026-12-19)
 
 ### 🐛 Bug Fixes
