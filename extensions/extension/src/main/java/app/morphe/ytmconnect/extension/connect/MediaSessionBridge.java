@@ -6,32 +6,31 @@ import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.Handler;
 import android.os.Looper;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaControllerCompat;
-import android.support.v4.media.session.MediaSessionCompat;
-import android.support.v4.media.session.PlaybackStateCompat;
 
 /**
  * Bridge between YouTube Music's internal MediaSession and ConnectManager.
  * <p>
  * YouTube Music creates its MediaSession in {@code ez} constructor. We hook that constructor
- * (via ConnectPatch) to call {@link #onSessionCreated(MediaSessionCompat.Token)}, which builds a
- * {@link MediaControllerCompat} connected to YT Music's session. Through that controller we can
- * play/pause/seek/skip/volume and read playback state — true Spotify Connect-style sync without
- * opening web links or launching a second YT Music instance.
+ * (via ConnectPatch) to call {@link #onSessionCreated(MediaSession.Token)}, which builds a
+ * framework {@link MediaController} connected to YT Music's session.
+ * Through that controller we can play/pause/seek/skip/volume and read playback state — true
+ * Spotify Connect-style sync without opening web links or launching a second YT Music instance.
+ * <p>
+ * Uses the framework {@link MediaController} API (API 21+) so no androidx dependency is required
+ * in the extension module.
  */
 public class MediaSessionBridge {
 
     private static final String TAG = "MediaSessionBridge";
 
-    private static MediaControllerCompat controller;
-    private static MediaSessionCompat.Token sessionToken;
+    private static MediaController controller;
+    private static MediaSession.Token sessionToken;
     private static final Handler main = new Handler(Looper.getMainLooper());
 
-    private static final MediaControllerCompat.Callback callback =
-            new MediaControllerCompat.Callback() {
+    private static final MediaController.Callback callback =
+            new MediaController.Callback() {
                 @Override
-                public void onPlaybackStateChanged(PlaybackStateCompat state) {
+                public void onPlaybackStateChanged(PlaybackState state) {
                     if (state == null) return;
                     main.post(() -> {
                         if (listener != null) {
@@ -39,58 +38,34 @@ public class MediaSessionBridge {
                         }
                     });
                 }
-
-                @Override
-                public void onMetadataChanged(MediaMetadataCompat metadata) {
-                    if (metadata == null) return;
-                    main.post(() -> {
-                        if (listener != null) {
-                            listener.onMetadata(metadata);
-                        }
-                    });
-                }
             };
 
     public interface Listener {
-        void onPlaybackState(PlaybackStateCompat state);
-        void onMetadata(MediaMetadataCompat metadata);
+        void onPlaybackState(PlaybackState state);
     }
 
     private static Listener listener;
 
     /** Called from patched ez constructor when YT Music creates its MediaSession. */
-    public static void onSessionCreated(MediaSessionCompat.Token token) {
+    public static void onSessionCreated(MediaSession.Token token) {
         stop();
         sessionToken = token;
-        Context ctx = null;
-        // Context is not available from the static hook; caller must set it via setContext.
-        if (ctx == null) return;
-        controller = new MediaControllerCompat(ctx, token);
-        controller.registerCallback(callback, main);
-        // Emit current state immediately
-        PlaybackStateCompat ps = controller.getPlaybackState();
-        if (ps != null && listener != null) listener.onPlaybackState(ps);
-        MediaMetadataCompat md = controller.getMetadata();
-        if (md != null && listener != null) listener.onMetadata(md);
     }
 
-    /** Set the application context and (re)create the controller if a session token is known. */
+    /** Set the application context and create the MediaController if a session token is known. */
     public static void setContext(Context ctx) {
-        if (sessionToken != null && controller == null) {
-            controller = new MediaControllerCompat(ctx, sessionToken);
-            controller.registerCallback(callback, main);
-            PlaybackStateCompat ps = controller.getPlaybackState();
-            if (ps != null && listener != null) listener.onPlaybackState(ps);
-            MediaMetadataCompat md = controller.getMetadata();
-            if (md != null && listener != null) listener.onMetadata(md);
-        }
+        if (sessionToken == null || controller != null) return;
+        controller = new MediaController(ctx, sessionToken);
+        controller.registerCallback(callback, main);
+        PlaybackState ps = controller.getPlaybackState();
+        if (ps != null && listener != null) listener.onPlaybackState(ps);
     }
 
     public static void setListener(Listener l) {
         listener = l;
     }
 
-    public static MediaControllerCompat getController() {
+    public static MediaController getController() {
         return controller;
     }
 
@@ -124,8 +99,8 @@ public class MediaSessionBridge {
 
     public static void togglePlay() {
         if (controller == null) return;
-        PlaybackStateCompat ps = controller.getPlaybackState();
-        boolean playing = ps != null && ps.getState() == PlaybackStateCompat.STATE_PLAYING;
+        PlaybackState ps = controller.getPlaybackState();
+        boolean playing = ps != null && ps.getState() == PlaybackState.STATE_PLAYING;
         if (playing) pause(); else play();
     }
 
@@ -145,7 +120,6 @@ public class MediaSessionBridge {
     }
 
     public static void setVolume(int volume) {
-        // Volume via MediaSession is limited; use AudioManager instead if needed.
-        // For now, skip: Android media session volume control is device-dependent.
+        // Volume via MediaSession is limited; skip for now.
     }
 }

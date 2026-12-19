@@ -1,23 +1,42 @@
-## [1.0.13-dev.3](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.13-dev.2...v1.0.13-dev.3) (2026-12-19)
+## [1.0.18](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.17...v1.0.18) (2026-12-19)
 
 ### 🐛 Bug Fixes
 
-* **reconnect:** skip reconnect for discovery-triggered attempts and filter non-local-subnet IPs ([fc18c40](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/fc18c40ea1cc4790f326402dff6d788715f46928))
+* **sync:** remove setPackage from YouTube Music URL intent so Android resolver can find YT Music app ([3583d83](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/3583d83b89963fee1d66092d0cd87100c1bf6284))
 
-## [1.0.13-dev.2](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.13-dev.1...v1.0.13-dev.2) (2026-12-19)
+## [1.0.17](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.16...v1.0.17) (2026-12-19)
 
 ### 🐛 Bug Fixes
 
-* **crash:** catch overlay permission denial in ConnectFloatingButtonService instead of crashing YT Music ([4df18fb](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/4df18fb2d8f8bea291886ceb73a1924796d03581))
+* **build:** add ActivityNotFoundException, Log imports and TAG constant ([a3fa03e](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/a3fa03ebb6a100619f6f139efac3b98def894d53))
+* **crash:** catch ActivityNotFoundException when opening YouTube Music URL from overlay ([10663fe](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/10663febd33dcf245d5804cebe63c0d434886ecf))
 
-## [1.0.13-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.12...v1.0.13-dev.1) (2026-12-19)
+## [1.0.16](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.15...v1.0.16) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **build:** add missing Intent import, fix song.position reference ([69122e1](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/69122e1b40d60f010937a3f79d14d5b7765081c8))
+* **sync:** auto-load desktop's current video on phone when connecting ([0358266](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/0358266fdf5b7d5c14f2e44be3c2dbdea2db8c22))
+
+## [1.0.15](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.14...v1.0.15) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **reconnect:** skip reconnect for discovery-triggered attempts and filter non-local-subnet IPs ([b68a5bd](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/b68a5bd4f24c60a3bb0993bdbd1bd2f6e64228ab))
+
+## [1.0.14](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.13...v1.0.14) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **crash:** catch overlay permission denial in ConnectFloatingButtonService instead of crashing YT Music ([240682f](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/240682fe79e783660d885a48d0b8f858c989e3c9))
+
+## [1.0.13](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.12...v1.0.13) (2026-12-19)
 
 ### 🐛 Bug Fixes
 
 * **crash:** Create Button programmatically instead of inflating TextView layout in ConnectFloatingButtonService ([7347439](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/7347439836cde346eb50477fbe5d2d034b4a0030))
-* **crash:** Create Button programmatically instead of inflating TextView layout in ConnectFloatingButtonService ([21d6977](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/21d6977fd95fb7e3816904ee1a7d5c6f76dd1780))
 
-## [1.0.12-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.11...v1.0.12-dev.1) (2026-12-18)
+## [1.0.12](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.11...v1.0.12) (2026-12-18)
 
 ### 🐛 Bug Fixes
 
