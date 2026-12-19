@@ -4,7 +4,7 @@ extension {
 
 android {
     namespace = "app.morphe.ytmconnect.extension"
-    compileSdk = 33
+    compileSdk = 34
 }
 
 dependencies {
