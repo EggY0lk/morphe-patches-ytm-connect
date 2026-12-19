@@ -68,7 +68,12 @@ public class ConnectFloatingButtonService extends Service {
             startActivity(intent2);
         });
 
-        windowManager.addView(floatingButton, params);
+        try {
+            windowManager.addView(floatingButton, params);
+        } catch (Exception e) {
+            floatingButton = null;
+            windowManager = null;
+        }
     }
 
     private void hideFloatingButton() {
