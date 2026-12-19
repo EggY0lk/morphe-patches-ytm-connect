@@ -1,11 +1,13 @@
 package app.morphe.ytmconnect.extension.connect;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
+import android.util.Log;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -34,6 +36,8 @@ import java.util.List;
  * the (absent) R class. All strings are hardcoded here.
  */
 public class ConnectActivity extends Activity implements ConnectManager.Listener {
+
+    private static final String TAG = "ConnectActivity";
 
     private ConnectManager manager;
     private List<String> deviceIds = new ArrayList<>();
