@@ -169,8 +169,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
             public void onPlaybackState(android.media.session.PlaybackState state) {
                 if (state == null) return;
                 main.post(() -> {
-                    int vol = state.getMaxVolume() > 0 ? state.getMaxVolume() : 100;
-                    volumeBar.setProgress(Math.min(vol, 100));
                     playButton.setText(state.getState() == android.media.session.PlaybackState.STATE_PLAYING ? "Pause" : "Play");
                     statusView.setText(state.getState() == android.media.session.PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
                 });
