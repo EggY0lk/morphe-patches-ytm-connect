@@ -1,3 +1,9 @@
+## [1.0.15](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.14...v1.0.15) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **reconnect:** skip reconnect for discovery-triggered attempts and filter non-local-subnet IPs ([b68a5bd](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/b68a5bd4f24c60a3bb0993bdbd1bd2f6e64228ab))
+
 ## [1.0.14](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.13...v1.0.14) (2026-12-19)
 
 ### 🐛 Bug Fixes
