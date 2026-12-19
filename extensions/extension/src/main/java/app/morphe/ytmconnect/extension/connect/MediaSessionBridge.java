@@ -42,7 +42,7 @@ public class MediaSessionBridge {
                 }
 
                 @Override
-                public void onMetadataChanged(MediaSession.MediaMetadata metadata) {
+                public void onMetadataChanged(MediaMetadata metadata) {
                     if (metadata == null) return;
                     main.post(() -> {
                         if (listener != null) {
@@ -54,7 +54,7 @@ public class MediaSessionBridge {
 
     public interface Listener {
         void onPlaybackState(PlaybackState state);
-        void onMetadata(MediaSession.MediaMetadata metadata);
+        void onMetadata(MediaMetadata metadata);
     }
 
     private static Listener listener;
@@ -72,7 +72,7 @@ public class MediaSessionBridge {
         controller.registerCallback(callback, main);
         PlaybackState ps = controller.getPlaybackState();
         if (ps != null && listener != null) listener.onPlaybackState(ps);
-        MediaSession.MediaMetadata md = controller.getMetadata();
+        MediaMetadata md = controller.getMetadata();
         if (md != null && listener != null) listener.onMetadata(md);
     }
 
