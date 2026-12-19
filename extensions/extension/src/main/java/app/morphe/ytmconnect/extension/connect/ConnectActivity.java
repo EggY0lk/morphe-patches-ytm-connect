@@ -437,7 +437,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     private void loadVideoOnPhone(String videoId) {
         String url = "https://music.youtube.com/watch?v=" + videoId;
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-        intent.setPackage("com.google.android.apps.youtube.music");
+        // Don't restrict package: let Android resolve to YouTube Music or browser
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         try {
             startActivity(intent);
