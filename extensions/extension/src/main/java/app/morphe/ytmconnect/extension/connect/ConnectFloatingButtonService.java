@@ -6,11 +6,9 @@ import android.content.Intent;
 import android.graphics.PixelFormat;
 import android.os.IBinder;
 import android.view.Gravity;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
-import android.widget.LinearLayout;
 
 /**
  * Floating button overlay service. Shows a small "Connect" button on top of YouTube Music
@@ -48,12 +46,10 @@ public class ConnectFloatingButtonService extends Service {
 
         windowManager = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
 
-        floatingButton = LayoutInflater.from(this).inflate(
-                android.R.layout.simple_list_item_1, null);
-        Button btn = floatingButton.findViewById(android.R.id.text1);
+        Button btn = new Button(this);
         btn.setText("Connect");
         btn.setTextColor(0xFFFFFFFF);
-        btn.setBackgroundResource(android.R.drawable.btn_default);
+        floatingButton = btn;
 
         WindowManager.LayoutParams params = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
