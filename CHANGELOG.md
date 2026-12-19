@@ -1,3 +1,9 @@
+## [1.0.14](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.13...v1.0.14) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **crash:** catch overlay permission denial in ConnectFloatingButtonService instead of crashing YT Music ([240682f](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/240682fe79e783660d885a48d0b8f858c989e3c9))
+
 ## [1.0.13](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.12...v1.0.13) (2026-12-19)
 
 ### 🐛 Bug Fixes
