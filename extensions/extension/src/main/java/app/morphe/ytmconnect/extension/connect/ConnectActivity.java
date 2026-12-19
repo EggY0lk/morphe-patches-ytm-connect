@@ -3,6 +3,7 @@ package app.morphe.ytmconnect.extension.connect;
 import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -57,6 +58,9 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     private ListView devicesList;
 
     private final Handler main = new Handler(Looper.getMainLooper());
+
+    /** Once true, desktop's current video has been loaded on the phone. Resets on reconnect. */
+    private boolean syncedToPhone = false;
 
     /** Request code for the Android 13+ post-notifications permission. */
     private static final int REQUEST_NOTIFICATION_PERMISSION = 1001;
@@ -362,6 +366,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
     @Override
     public void onDisconnected() {
+        syncedToPhone = false;
         statusView.setText("Disconnected");
         refreshUI();
     }
@@ -417,6 +422,20 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
     @Override
     public void onVideoChanged(ConnectManager.PlayerState.Song song) {
+        if (song != null && song.videoId != null && !syncedToPhone) {
+            syncedToPhone = true;
+            loadVideoOnPhone(song.videoId, song.position != null ? song.position : 0);
+        }
+    }
+
+    /** Load desktop's current video on the phone's YouTube Music so both play the same thing. */
+    private void loadVideoOnPhone(String videoId, int position) {
+        String url = "https://music.youtube.com/watch?v=" + videoId;
+        if (position > 0) url += "&t=" + position + "s";
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        intent.setPackage("com.google.android.apps.youtube.music");
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        startActivity(intent);
     }
 
     /** Holds a single ConnectManager instance bound to the application context. */
