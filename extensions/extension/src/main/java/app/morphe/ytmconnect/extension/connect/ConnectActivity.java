@@ -432,12 +432,12 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     private void loadVideoOnPhone(String videoId) {
         String url = "https://music.youtube.com/watch?v=" + videoId;
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-        intent.setPackage("com.google.android.apps.youtube.music");
+        // Don't restrict package: let Android resolve to YouTube Music or browser
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         try {
             startActivity(intent);
         } catch (ActivityNotFoundException e) {
-            Log.w(TAG, "Cannot open YouTube Music URL, opening app directly", e);
+            Log.w(TAG, "Cannot open YouTube Music URL", e);
             // Fall back to just opening the YouTube Music app
             Intent appIntent = getPackageManager().getLaunchIntentForPackage(
                     "com.google.android.apps.youtube.music");
@@ -446,6 +446,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
                 startActivity(appIntent);
             }
         }
+    }
     }
 
     /** Holds a single ConnectManager instance bound to the application context. */
