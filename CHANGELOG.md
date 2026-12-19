@@ -1,3 +1,9 @@
+## [1.0.18](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.17...v1.0.18) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **sync:** remove setPackage from YouTube Music URL intent so Android resolver can find YT Music app ([3583d83](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/3583d83b89963fee1d66092d0cd87100c1bf6284))
+
 ## [1.0.17](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.16...v1.0.17) (2026-12-19)
 
 ### 🐛 Bug Fixes
