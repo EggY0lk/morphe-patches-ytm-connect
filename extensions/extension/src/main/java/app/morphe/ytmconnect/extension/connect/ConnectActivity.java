@@ -424,18 +424,28 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     public void onVideoChanged(ConnectManager.PlayerState.Song song) {
         if (song != null && song.videoId != null && !syncedToPhone) {
             syncedToPhone = true;
-            loadVideoOnPhone(song.videoId, song.position != null ? song.position : 0);
+            loadVideoOnPhone(song.videoId);
         }
     }
 
     /** Load desktop's current video on the phone's YouTube Music so both play the same thing. */
-    private void loadVideoOnPhone(String videoId, int position) {
+    private void loadVideoOnPhone(String videoId) {
         String url = "https://music.youtube.com/watch?v=" + videoId;
-        if (position > 0) url += "&t=" + position + "s";
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
         intent.setPackage("com.google.android.apps.youtube.music");
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        startActivity(intent);
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            Log.w(TAG, "Cannot open YouTube Music URL, opening app directly", e);
+            // Fall back to just opening the YouTube Music app
+            Intent appIntent = getPackageManager().getLaunchIntentForPackage(
+                    "com.google.android.apps.youtube.music");
+            if (appIntent != null) {
+                appIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(appIntent);
+            }
+        }
     }
 
     /** Holds a single ConnectManager instance bound to the application context. */
