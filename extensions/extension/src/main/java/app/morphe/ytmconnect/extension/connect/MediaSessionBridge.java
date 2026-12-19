@@ -1,34 +1,38 @@
 package app.morphe.ytmconnect.extension.connect;
 
 import android.content.Context;
+import android.media.session.MediaSession;
+import android.media.session.MediaSessionManager;
+import android.media.session.PlaybackState;
 import android.os.Handler;
 import android.os.Looper;
 
-import androidx.media.session.MediaControllerCompat;
-import androidx.media.session.MediaSessionCompat;
-import androidx.media.session.PlaybackStateCompat;
+import java.lang.ref.WeakReference;
 
 /**
  * Bridge between YouTube Music's internal MediaSession and ConnectManager.
  * <p>
  * YouTube Music creates its MediaSession in {@code ez} constructor. We hook that constructor
- * (via ConnectPatch) to call {@link #onSessionCreated(MediaSessionCompat.Token)}, which builds a
- * {@link MediaControllerCompat} connected to YT Music's session. Through that controller we can
- * play/pause/seek/skip/volume and read playback state — true Spotify Connect-style sync without
- * opening web links or launching a second YT Music instance.
+ * (via ConnectPatch) to call {@link #onSessionCreated(MediaSession.SessionToken)}, which builds a
+ * framework {@link android.media.session.MediaController} connected to YT Music's session.
+ * Through that controller we can play/pause/seek/skip/volume and read playback state — true
+ * Spotify Connect-style sync without opening web links or launching a second YT Music instance.
+ * <p>
+ * Uses the framework {@link android.media.session.MediaController} API (API 21+) so no androidx
+ * dependency is required in the extension module.
  */
 public class MediaSessionBridge {
 
     private static final String TAG = "MediaSessionBridge";
 
-    private static MediaControllerCompat controller;
-    private static MediaSessionCompat.Token sessionToken;
+    private static android.media.session.MediaController controller;
+    private static MediaSession.SessionToken sessionToken;
     private static final Handler main = new Handler(Looper.getMainLooper());
 
-    private static final MediaControllerCompat.Callback callback =
-            new MediaControllerCompat.Callback() {
+    private static final android.media.session.MediaController.Callback callback =
+            new android.media.session.MediaController.Callback() {
                 @Override
-                public void onPlaybackStateChanged(PlaybackStateCompat state) {
+                public void onPlaybackStateChanged(PlaybackState state) {
                     if (state == null) return;
                     main.post(() -> {
                         if (listener != null) {
@@ -38,7 +42,7 @@ public class MediaSessionBridge {
                 }
 
                 @Override
-                public void onMetadataChanged(MediaMetadataCompat metadata) {
+                public void onMetadataChanged(android.media.session.MediaMetadata metadata) {
                     if (metadata == null) return;
                     main.post(() -> {
                         if (listener != null) {
@@ -49,45 +53,42 @@ public class MediaSessionBridge {
             };
 
     public interface Listener {
-        void onPlaybackState(PlaybackStateCompat state);
-        void onMetadata(MediaMetadataCompat metadata);
+        void onPlaybackState(android.media.session.PlaybackState state);
+        void onMetadata(android.media.session.MediaMetadata metadata);
     }
 
     private static Listener listener;
 
     /** Called from patched ez constructor when YT Music creates its MediaSession. */
-    public static void onSessionCreated(MediaSessionCompat.Token token) {
+    public static void onSessionCreated(MediaSession.SessionToken token) {
         stop();
         sessionToken = token;
-        Context ctx = null;
-        // Context is not available from the static hook; caller must set it via setContext.
-        if (ctx == null) return;
-        controller = new MediaControllerCompat(ctx, token);
-        controller.registerCallback(callback, main);
-        // Emit current state immediately
-        PlaybackStateCompat ps = controller.getPlaybackState();
-        if (ps != null && listener != null) listener.onPlaybackState(ps);
-        MediaMetadataCompat md = controller.getMetadata();
-        if (md != null && listener != null) listener.onMetadata(md);
+        // Context is set separately via setContext(); the MediaController needs a Context.
     }
 
-    /** Set the application context and (re)create the controller if a session token is known. */
+    /** Set the application context and create the MediaController if a session token is known. */
     public static void setContext(Context ctx) {
-        if (sessionToken != null && controller == null) {
-            controller = new MediaControllerCompat(ctx, sessionToken);
-            controller.registerCallback(callback, main);
-            PlaybackStateCompat ps = controller.getPlaybackState();
-            if (ps != null && listener != null) listener.onPlaybackState(ps);
-            MediaMetadataCompat md = controller.getMetadata();
-            if (md != null && listener != null) listener.onMetadata(md);
-        }
+        if (sessionToken == null || controller != null) return;
+        MediaSessionManager msm = (MediaSessionManager) ctx.getSystemService(Context.MEDIA_SESSION_SERVICE);
+        if (msm == null) return;
+        msm.getMediaController(sessionToken, new MediaSessionManager.MediaControllerCallback() {
+            @Override
+            public void onMediaControllerConnected(MediaController controller) {
+                MediaSessionBridge.controller = controller;
+                controller.registerCallback(callback, main);
+                android.media.session.PlaybackState ps = controller.getPlaybackState();
+                if (ps != null && listener != null) listener.onPlaybackState(ps);
+                android.media.session.MediaMetadata md = controller.getMetadata();
+                if (md != null && listener != null) listener.onMetadata(md);
+            }
+        }, main);
     }
 
     public static void setListener(Listener l) {
         listener = l;
     }
 
-    public static MediaControllerCompat getController() {
+    public static android.media.session.MediaController getController() {
         return controller;
     }
 
@@ -121,8 +122,8 @@ public class MediaSessionBridge {
 
     public static void togglePlay() {
         if (controller == null) return;
-        PlaybackStateCompat ps = controller.getPlaybackState();
-        boolean playing = ps != null && ps.getState() == PlaybackStateCompat.STATE_PLAYING;
+        android.media.session.PlaybackState ps = controller.getPlaybackState();
+        boolean playing = ps != null && ps.getState() == PlaybackState.STATE_PLAYING;
         if (playing) pause(); else play();
     }
 
@@ -142,7 +143,6 @@ public class MediaSessionBridge {
     }
 
     public static void setVolume(int volume) {
-        // Volume via MediaSession is limited; use AudioManager instead if needed.
-        // For now, skip: Android media session volume control is device-dependent.
+        // Volume via MediaSession is limited; skip for now.
     }
 }
