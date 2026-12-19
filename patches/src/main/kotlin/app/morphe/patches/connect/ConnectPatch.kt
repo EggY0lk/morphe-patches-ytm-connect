@@ -3,6 +3,8 @@ package app.morphe.patches.connect
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patches.connect.fingerprints.EzGetExFingerprint
+import app.morphe.patches.connect.fingerprints.EzInitFingerprint
 import app.morphe.patches.connect.fingerprints.MusicActivityOnCreateFingerprint
 import app.morphe.patches.connect.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 
@@ -125,6 +127,18 @@ val youTubeMusicConnectPatch = patch(
         MusicActivityOnCreateFingerprint.method.addInstructions(
             0,
             "invoke-static/range {p0 .. p0}, Lapp/morphe/ytmconnect/extension/connect/ConnectActivity;->install(Landroid/app/Activity;)V",
+        )
+
+        // Hook ez.<init> to register YT Music's MediaSession token with MediaSessionBridge.
+        // p1 = Context, passed to setContext(); p0 = this (ez instance), field b = MediaSessionCompat.Token.
+        EzInitFingerprint.method.addInstructions(
+            0,
+            "invoke-static {p1}, Lapp/morphe/ytmconnect/extension/connect/MediaSessionBridge;->setContext(Landroid/content/Context;)V",
+        )
+        EzGetExFingerprint.method.addInstructions(
+            0,
+            "iget-object v0, p0, Ldefpackage/ez;->b:Landroid/support/v4/media/session/MediaSessionCompat\$Token;\n"
+            + "invoke-static {v0}, Lapp/morphe/ytmconnect/extension/connect/MediaSessionBridge;->onSessionCreated(Landroid/support/v4/media/session/MediaSessionCompat\$Token;)V",
         )
     }
 }
