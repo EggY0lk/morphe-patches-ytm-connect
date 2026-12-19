@@ -17,8 +17,8 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-import androidx.media.session.MediaMetadataCompat;
-import androidx.media.session.PlaybackStateCompat;
+import android.media.session.PlaybackState;
+import android.media.session.MediaMetadata;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -166,23 +166,22 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         // Set up MediaSessionBridge to control phone's YT Music playback (true sync).
         MediaSessionBridge.setListener(new MediaSessionBridge.Listener() {
             @Override
-            public void onPlaybackState(PlaybackStateCompat state) {
+            public void onPlaybackState(android.media.session.PlaybackState state) {
                 if (state == null) return;
                 main.post(() -> {
                     int vol = state.getMaxVolume() > 0 ? state.getMaxVolume() : 100;
-                    // PlaybackStateCompat doesn't expose volume directly; use AudioManager instead.
                     volumeBar.setProgress(Math.min(vol, 100));
-                    playButton.setText(state.getState() == PlaybackStateCompat.STATE_PLAYING ? "Pause" : "Play");
-                    statusView.setText(state.getState() == PlaybackStateCompat.STATE_PLAYING ? "Playing" : "Paused");
+                    playButton.setText(state.getState() == android.media.session.PlaybackState.STATE_PLAYING ? "Pause" : "Play");
+                    statusView.setText(state.getState() == android.media.session.PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
                 });
             }
 
             @Override
-            public void onMetadata(MediaMetadataCompat metadata) {
+            public void onMetadata(android.media.session.MediaMetadata metadata) {
                 if (metadata == null) return;
                 main.post(() -> {
-                    String title = metadata.getString(MediaMetadataCompat.METADATA_KEY_TITLE);
-                    String artist = metadata.getString(MediaMetadataCompat.METADATA_KEY_ARTIST);
+                    String title = metadata.getString(android.media.session.MediaMetadata.METADATA_KEY_TITLE);
+                    String artist = metadata.getString(android.media.session.MediaMetadata.METADATA_KEY_ARTIST);
                     StringBuilder sb = new StringBuilder();
                     if (title != null) sb.append(title);
                     if (artist != null) sb.append(" — ").append(artist);

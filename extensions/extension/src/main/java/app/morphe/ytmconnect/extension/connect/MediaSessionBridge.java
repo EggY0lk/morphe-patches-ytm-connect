@@ -26,7 +26,7 @@ public class MediaSessionBridge {
     private static final String TAG = "MediaSessionBridge";
 
     private static android.media.session.MediaController controller;
-    private static MediaSession.SessionToken sessionToken;
+    private static android.media.session.MediaSession.Token sessionToken;
     private static final Handler main = new Handler(Looper.getMainLooper());
 
     private static final android.media.session.MediaController.Callback callback =
@@ -60,7 +60,7 @@ public class MediaSessionBridge {
     private static Listener listener;
 
     /** Called from patched ez constructor when YT Music creates its MediaSession. */
-    public static void onSessionCreated(MediaSession.SessionToken token) {
+    public static void onSessionCreated(android.media.session.MediaSession.Token token) {
         stop();
         sessionToken = token;
         // Context is set separately via setContext(); the MediaController needs a Context.
@@ -123,7 +123,7 @@ public class MediaSessionBridge {
     public static void togglePlay() {
         if (controller == null) return;
         android.media.session.PlaybackState ps = controller.getPlaybackState();
-        boolean playing = ps != null && ps.getState() == PlaybackState.STATE_PLAYING;
+        boolean playing = ps != null && ps.getState() == android.media.session.PlaybackState.STATE_PLAYING;
         if (playing) pause(); else play();
     }
 
