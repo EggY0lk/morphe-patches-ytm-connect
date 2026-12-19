@@ -2,9 +2,6 @@ package app.morphe.ytmconnect.extension.connect;
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -19,6 +16,9 @@ import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
+
+import android.media.session.PlaybackStateCompat;
+import android.support.v4.media.MediaMetadataCompat;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -163,6 +163,36 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         manager = ConnectManagerHolder.get(getApplication());
         manager.addListener(this);
 
+        // Set up MediaSessionBridge to control phone's YT Music playback (true sync).
+        MediaSessionBridge.setListener(new MediaSessionBridge.Listener() {
+            @Override
+            public void onPlaybackState(PlaybackStateCompat state) {
+                if (state == null) return;
+                main.post(() -> {
+                    int vol = state.getMaxVolume() > 0 ? state.getMaxVolume() : 100;
+                    // PlaybackStateCompat doesn't expose volume directly; use AudioManager instead.
+                    volumeBar.setProgress(Math.min(vol, 100));
+                    playButton.setText(state.getState() == PlaybackStateCompat.STATE_PLAYING ? "Pause" : "Play");
+                    statusView.setText(state.getState() == PlaybackStateCompat.STATE_PLAYING ? "Playing" : "Paused");
+                });
+            }
+
+            @Override
+            public void onMetadata(MediaMetadataCompat metadata) {
+                if (metadata == null) return;
+                main.post(() -> {
+                    String title = metadata.getString(MediaMetadataCompat.METADATA_KEY_TITLE);
+                    String artist = metadata.getString(MediaMetadataCompat.METADATA_KEY_ARTIST);
+                    StringBuilder sb = new StringBuilder();
+                    if (title != null) sb.append(title);
+                    if (artist != null) sb.append(" — ").append(artist);
+                    if (sb.length() == 0) sb.append("No song");
+                    nowPlayingView.setText(sb);
+                });
+            }
+        });
+        MediaSessionBridge.setContext(getApplication());
+
         connectEnabled.setChecked(manager.isEnabled());
         // Attach after setChecked() so the initial state does not trigger connect/service starts.
         connectEnabled.setOnCheckedChangeListener((buttonView, isChecked) -> {
@@ -224,9 +254,18 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
             }
         });
 
-        prevButton.setOnClickListener(v -> manager.sendPrevious());
-        playButton.setOnClickListener(v -> manager.sendTogglePlay());
-        nextButton.setOnClickListener(v -> manager.sendNext());
+        prevButton.setOnClickListener(v -> {
+            manager.sendPrevious();
+            MediaSessionBridge.skipToPrevious();
+        });
+        playButton.setOnClickListener(v -> {
+            manager.sendTogglePlay();
+            MediaSessionBridge.togglePlay();
+        });
+        nextButton.setOnClickListener(v -> {
+            manager.sendNext();
+            MediaSessionBridge.skipToNext();
+        });
         muteButton.setOnClickListener(v -> manager.sendMuteUnmute());
 
         volumeBar.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
@@ -424,29 +463,9 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     public void onVideoChanged(ConnectManager.PlayerState.Song song) {
         if (song != null && song.videoId != null && !syncedToPhone) {
             syncedToPhone = true;
-            loadVideoOnPhone(song.videoId);
+            // Load the same video on the phone's YouTube Music (true sync, no web link).
+            MediaSessionBridge.loadVideo(song.videoId);
         }
-    }
-
-    /** Load desktop's current video on the phone's YouTube Music so both play the same thing. */
-    private void loadVideoOnPhone(String videoId) {
-        String url = "https://music.youtube.com/watch?v=" + videoId;
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-        // Don't restrict package: let Android resolve to YouTube Music or browser
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        try {
-            startActivity(intent);
-        } catch (ActivityNotFoundException e) {
-            Log.w(TAG, "Cannot open YouTube Music URL", e);
-            // Fall back to just opening the YouTube Music app
-            Intent appIntent = getPackageManager().getLaunchIntentForPackage(
-                    "com.google.android.apps.youtube.music");
-            if (appIntent != null) {
-                appIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(appIntent);
-            }
-        }
-    }
     }
 
     /** Holds a single ConnectManager instance bound to the application context. */
