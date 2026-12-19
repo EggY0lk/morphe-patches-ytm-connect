@@ -3,7 +3,6 @@ package app.morphe.ytmconnect.extension.connect;
 import android.content.Context;
 import android.media.session.MediaController;
 import android.media.session.MediaSession;
-import android.media.session.MediaMetadata;
 import android.media.session.PlaybackState;
 import android.os.Handler;
 import android.os.Looper;
@@ -39,21 +38,10 @@ public class MediaSessionBridge {
                         }
                     });
                 }
-
-                @Override
-                public void onMetadataChanged(MediaMetadata metadata) {
-                    if (metadata == null) return;
-                    main.post(() -> {
-                        if (listener != null) {
-                            listener.onMetadata(metadata);
-                        }
-                    });
-                }
             };
 
     public interface Listener {
         void onPlaybackState(PlaybackState state);
-        void onMetadata(MediaMetadata metadata);
     }
 
     private static Listener listener;
@@ -71,8 +59,6 @@ public class MediaSessionBridge {
         controller.registerCallback(callback, main);
         PlaybackState ps = controller.getPlaybackState();
         if (ps != null && listener != null) listener.onPlaybackState(ps);
-        MediaMetadata md = controller.getMetadata();
-        if (md != null && listener != null) listener.onMetadata(md);
     }
 
     public static void setListener(Listener l) {

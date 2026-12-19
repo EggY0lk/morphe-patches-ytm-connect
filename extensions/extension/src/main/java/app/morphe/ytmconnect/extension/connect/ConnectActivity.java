@@ -18,7 +18,6 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 
 import android.media.session.PlaybackState;
-import android.media.session.MediaMetadata;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -171,20 +170,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
                 main.post(() -> {
                     playButton.setText(state.getState() == android.media.session.PlaybackState.STATE_PLAYING ? "Pause" : "Play");
                     statusView.setText(state.getState() == android.media.session.PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
-                });
-            }
-
-            @Override
-            public void onMetadata(android.media.session.MediaMetadata metadata) {
-                if (metadata == null) return;
-                main.post(() -> {
-                    String title = metadata.getString(android.media.session.MediaMetadata.METADATA_KEY_TITLE);
-                    String artist = metadata.getString(android.media.session.MediaMetadata.METADATA_KEY_ARTIST);
-                    StringBuilder sb = new StringBuilder();
-                    if (title != null) sb.append(title);
-                    if (artist != null) sb.append(" — ").append(artist);
-                    if (sb.length() == 0) sb.append("No song");
-                    nowPlayingView.setText(sb);
                 });
             }
         });
