@@ -1,3 +1,10 @@
+## [1.0.17](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.16...v1.0.17) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **build:** add ActivityNotFoundException, Log imports and TAG constant ([a3fa03e](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/a3fa03ebb6a100619f6f139efac3b98def894d53))
+* **crash:** catch ActivityNotFoundException when opening YouTube Music URL from overlay ([10663fe](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/10663febd33dcf245d5804cebe63c0d434886ecf))
+
 ## [1.0.16](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.15...v1.0.16) (2026-12-19)
 
 ### 🐛 Bug Fixes

@@ -1,9 +1,9 @@
 {
-  "created_at": "2026-12-19T15:42:50",
-  "description": "## [1.0.16](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.15...v1.0.16) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* **build:** add missing Intent import, fix song.position reference ([69122e1](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/69122e1b40d60f010937a3f79d14d5b7765081c8))\n* **sync:** auto-load desktop's current video on phone when connecting ([0358266](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/0358266fdf5b7d5c14f2e44be3c2dbdea2db8c22))",
-  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.0.16/patches-1.0.16.mpp",
+  "created_at": "2026-12-19T15:59:17",
+  "description": "## [1.0.17](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.16...v1.0.17) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* **build:** add ActivityNotFoundException, Log imports and TAG constant ([a3fa03e](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/a3fa03ebb6a100619f6f139efac3b98def894d53))\n* **crash:** catch ActivityNotFoundException when opening YouTube Music URL from overlay ([10663fe](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/10663febd33dcf245d5804cebe63c0d434886ecf))",
+  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.0.17/patches-1.0.17.mpp",
   "signature_download_url": "",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "patches": [
     {
       "name": "YouTube Music Connect",
