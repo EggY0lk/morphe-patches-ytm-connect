@@ -1,3 +1,9 @@
+## [1.0.13](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.12...v1.0.13) (2026-12-19)
+
+### 🐛 Bug Fixes
+
+* **crash:** Create Button programmatically instead of inflating TextView layout in ConnectFloatingButtonService ([7347439](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/7347439836cde346eb50477fbe5d2d034b4a0030))
+
 ## [1.0.12](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.11...v1.0.12) (2026-12-18)
 
 ### 🐛 Bug Fixes
