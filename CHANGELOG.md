@@ -1,4 +1,4 @@
-## [1.0.12](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.11...v1.0.12) (2026-12-18)
+## [1.0.12-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.11...v1.0.12-dev.1) (2026-12-18)
 
 ### 🐛 Bug Fixes
 
