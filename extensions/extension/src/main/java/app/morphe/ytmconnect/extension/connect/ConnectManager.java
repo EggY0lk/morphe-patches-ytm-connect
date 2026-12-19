@@ -254,6 +254,7 @@ public class ConnectManager {
                     connectPendingDeviceId = null;
                     connectPendingName = null;
                 }
+                discoveryConnecting = false;
                 startPoller();
                 main.post(() -> {
                     for (Listener l : listeners) l.onConnected(connectDeviceId);
@@ -264,6 +265,12 @@ public class ConnectManager {
                     if (expectingClose || connectedHost == null) return;
                     if (connectCandidateHosts != null) {
                         attemptNextConnectCandidate();
+                        return;
+                    }
+                    // Only schedule reconnect for manually initiated connections,
+                    // not for discovery-triggered attempts (those may be unreachable subnets).
+                    if (discoveryConnecting) {
+                        discoveryConnecting = false;
                         return;
                     }
                     disconnectInner();
@@ -306,8 +313,40 @@ public class ConnectManager {
         lastState = null;
     }
 
+    private volatile boolean discoveryConnecting = false;
+
+    /** Returns true if the IPv4 address is a private/local LAN address (not Tailscale/CGNAT/VPN). */
+    private static boolean isLocalSubnet(String host) {
+        if (host == null || host.isEmpty()) return false;
+        // Exclude Tailscale CGNAT range 100.64.0.0/10
+        if (host.startsWith("100.")) {
+            try {
+                int second = Integer.parseInt(host.split("\\.")[1]);
+                if (second >= 64 && second <= 127) return false;
+            } catch (NumberFormatException ignored) {}
+        }
+        // Accept private ranges: 10.x.x.x, 172.16-31.x.x, 192.168.x.x, localhost
+        return host.startsWith("10.")
+            || host.startsWith("192.168.")
+            || host.startsWith("127.")
+            || (host.startsWith("172.") && is172Range(host))
+            || host.startsWith("0.0.0.0");
+    }
+
+    private static boolean is172Range(String host) {
+        String[] parts = host.split("\\.");
+        if (parts.length < 2) return false;
+        try {
+            int second = Integer.parseInt(parts[1]);
+            return second >= 16 && second <= 31;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
     private static void addConnectCandidate(List<String> candidates, String host) {
         if (host == null || host.isEmpty() || candidates.contains(host)) return;
+        if (!isLocalSubnet(host)) return;
         candidates.add(host);
     }
 
@@ -316,6 +355,7 @@ public class ConnectManager {
             connectCandidateHosts = null;
             connectPendingDeviceId = null;
             connectPendingName = null;
+            discoveryConnecting = false;
             main.post(() -> {
                 for (Listener l : listeners) l.onError("connect: no reachable host");
             });
@@ -781,6 +821,7 @@ public class ConnectManager {
                                     connectPendingDeviceId = deviceId;
                                     connectPendingName = name;
                                     connectPendingPort = port;
+                                    discoveryConnecting = true;
                                     attemptNextConnectCandidate();
                                 }
                             }
