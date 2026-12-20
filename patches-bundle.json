@@ -1,9 +1,9 @@
 {
-  "created_at": "2026-12-20T17:23:17",
-  "description": "## [1.2.10-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.9...v1.2.10-dev.1) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **sync:** hook ez.a() instead of ez.<init>() - this is fully initialized in non-constructor, can pass as Object; fixes VerifyError on device ([490c021](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/490c0213f1711f2a172ce87dc780c1d829ca80bf))",
-  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.2.10-dev.1/patches-1.2.10-dev.1.mpp",
+  "created_at": "2026-12-20T17:19:13",
+  "description": "## [1.2.10](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.9...v1.2.10) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **sync:** hook ez.a() instead of ez.<init>() - this is fully initialized in non-constructor, can pass as Object; fixes VerifyError on device ([490c021](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/490c0213f1711f2a172ce87dc780c1d829ca80bf))",
+  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.2.10/patches-1.2.10.mpp",
   "signature_download_url": "",
-  "version": "1.2.10-dev.1",
+  "version": "1.2.10",
   "patches": [
     {
       "name": "YouTube Music Connect",
