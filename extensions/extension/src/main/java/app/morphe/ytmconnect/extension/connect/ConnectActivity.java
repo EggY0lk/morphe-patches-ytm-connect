@@ -458,11 +458,18 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     private void connectToYtMusicSession() {
         MediaSessionManager msm = (MediaSessionManager) getSystemService(Context.MEDIA_SESSION_SERVICE);
         if (msm == null) return;
-        List<MediaSessionManager.RemoteSessionInfo> sessions = msm.getActiveSessions();
-        for (MediaSessionManager.RemoteSessionInfo info : sessions) {
-            if ("com.google.android.apps.youtube.music".equals(info.getPackageName())) {
-                mediaController = msm.getMediaController(info.getSessionToken());
-                if (mediaController != null) {
+        try {
+            java.lang.reflect.Method getActiveSessions =
+                    MediaSessionManager.class.getMethod("getActiveSessions");
+            java.util.List<?> sessions = (java.util.List<?>) getActiveSessions.invoke(msm);
+            for (Object info : sessions) {
+                String pkg = (String) info.getClass().getMethod("getPackageName").invoke(info);
+                if ("com.google.android.apps.youtube.music".equals(pkg)) {
+                    java.lang.reflect.Method getSessionToken =
+                            info.getClass().getMethod("getSessionToken");
+                    MediaSession.Token token =
+                            (MediaSession.Token) getSessionToken.invoke(info);
+                    mediaController = new MediaController(this, token);
                     mediaController.registerCallback(callback, main);
                     PlaybackState ps = mediaController.getPlaybackState();
                     if (ps != null) {
@@ -474,6 +481,8 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
                 }
                 break;
             }
+        } catch (Exception e) {
+            android.util.Log.w(TAG, "Failed to connect to YT Music session", e);
         }
     }
 
