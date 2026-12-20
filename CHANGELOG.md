@@ -1,3 +1,21 @@
+## [1.2.0](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.1.0...v1.2.0) (2026-12-20)
+
+### ✨ New Features
+
+* **sync:** add MediaSessionBridge for true Spotify Connect-style sync ([37ffa80](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/37ffa8019d2e807116b36f909044b4643fce4c68))
+* **sync:** use MediaSessionManager.getActiveSessions() instead of ez hook ([2ea0d5f](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/2ea0d5f262f0cec0b73f604071f52abb90b26ddb))
+
+### 🐛 Bug Fixes
+
+* **build:** add TAG constant to ConnectActivity ([dfe4333](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/dfe4333688bd7b4d3282dccf5ee75caec4c35ff1))
+* **build:** use reflection for MediaSessionManager.getActiveSessions() ([58375d9](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/58375d915e0effb38ed13e79b4f6ca146a239c6b))
+* **crash:** catch ActivityNotFoundException when opening YouTube Music URL from overlay ([276ca09](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/276ca098d43395cd066ee74661f4c6d397337826))
+* **crash:** catch overlay permission denial in ConnectFloatingButtonService instead of crashing YT Music ([4df18fb](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/4df18fb2d8f8bea291886ceb73a1924796d03581))
+* **crash:** Create Button programmatically instead of inflating TextView layout in ConnectFloatingButtonService ([21d6977](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/21d6977fd95fb7e3816904ee1a7d5c6f76dd1780))
+* **reconnect:** skip reconnect for discovery-triggered attempts and filter non-local-subnet IPs ([fc18c40](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/fc18c40ea1cc4790f326402dff6d788715f46928))
+* **sync:** auto-load desktop's current video on phone when connecting ([79d57d5](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/79d57d549556015be967055c8d74f1b1146c0c4f))
+* **sync:** remove setPackage from YouTube Music URL intent so Android resolver can find YT Music app ([b60194d](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/b60194ddffe79751b91d03d4fbd503e97f19f3fc))
+
 ## [1.1.0](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.0.18...v1.1.0) (2026-12-19)
 
 ### ✨ New Features
