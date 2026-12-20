@@ -45,7 +45,8 @@ private val connectResources = patch {
                 "android.permission.ACCESS_NETWORK_STATE",
                 "android.permission.WAKE_LOCK",
                 "android.permission.SYSTEM_ALERT_WINDOW",
-                "android.permission.SYSTEM_OVERLAY_WINDOW"
+                "android.permission.SYSTEM_OVERLAY_WINDOW",
+                "android.permission.MEDIA_CONTENT_CONTROL"
             )
             val existing = manifest.elements("uses-permission")
                     .associateBy { it.attribute("android:name") ?: "" }
