@@ -69,6 +69,19 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     /** Last videoId synced to phone's YouTube Music, to avoid re-loading the same video. */
     private String lastSyncedVideoId = null;
 
+    /** Pending retry to load a video after MediaController connects. */
+    private String pendingSyncVideoId = null;
+
+    /** Retry runnable for playFromMediaId when MediaController isn't ready yet. */
+    private final Runnable syncRetry = new Runnable() {
+        @Override
+        public void run() {
+            if (pendingSyncVideoId == null || mediaController == null) return;
+            mediaController.getTransportControls().playFromMediaId(pendingSyncVideoId, null);
+            pendingSyncVideoId = null;
+        }
+    };
+
     /** Request code for the Android 13+ post-notifications permission. */
     private static final int REQUEST_NOTIFICATION_PERMISSION = 1001;
 
@@ -385,6 +398,8 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     @Override
     public void onDisconnected() {
         lastSyncedVideoId = null;
+        pendingSyncVideoId = null;
+        main.removeCallbacks(syncRetry);
         statusView.setText("Disconnected");
         refreshUI();
         // Release MediaController
@@ -451,11 +466,11 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
             if (mediaController != null) {
                 mediaController.getTransportControls().playFromMediaId(song.videoId, null);
             } else {
-                // MediaController not ready yet, try to connect
+                // MediaController not ready yet, try to connect and retry
                 connectToYtMusicSession();
-                if (mediaController != null) {
-                    mediaController.getTransportControls().playFromMediaId(song.videoId, null);
-                }
+                pendingSyncVideoId = song.videoId;
+                main.removeCallbacks(syncRetry);
+                main.postDelayed(syncRetry, 1000);
             }
         }
     }
