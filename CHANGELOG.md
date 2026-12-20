@@ -1,3 +1,9 @@
+## [1.2.1-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.0...v1.2.1-dev.1) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **crash:** robust ConnectFloatingButtonService with better error handling ([a0f9eeb](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/a0f9eebe77c73ea8f9582785dca0ae554277405d))
+
 ## [1.2.0](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.1.0...v1.2.0) (2026-12-20)
 
 ### ✨ New Features
