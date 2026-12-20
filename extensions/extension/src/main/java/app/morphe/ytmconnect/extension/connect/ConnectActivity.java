@@ -462,10 +462,12 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         }
     }
 
-    /** Connect to YouTube Music's MediaSession using MediaSessionManager.getActiveSessions(). */
+    /** Connect to YouTube Music's MediaSession using MediaSessionManager. */
     private void connectToYtMusicSession() {
         MediaSessionManager msm = (MediaSessionManager) getSystemService(Context.MEDIA_SESSION_SERVICE);
         if (msm == null) return;
+
+        // Try existing sessions first
         try {
             java.lang.reflect.Method getActiveSessions =
                     MediaSessionManager.class.getMethod("getActiveSessions");
@@ -486,11 +488,54 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
                             statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
                         });
                     }
+                    return; // Found it, no need to register listener
                 }
-                break;
             }
         } catch (Exception e) {
-            android.util.Log.w(TAG, "Failed to connect to YT Music session", e);
+            android.util.Log.w(TAG, "getActiveSessions failed", e);
+        }
+
+        // Register listener for when YT Music's MediaSession becomes active
+        try {
+            java.lang.reflect.Method addListener =
+                    MediaSessionManager.class.getMethod("addOnActiveSessionsChangedListener",
+                            MediaSessionManager.OnActiveSessionsChangedListener.class,
+                            android.content.ComponentName.class,
+                            android.os.Handler.class);
+            android.content.ComponentName cn = new android.content.ComponentName(this, ConnectActivity.class);
+            addListener.invoke(msm, new MediaSessionManager.OnActiveSessionsChangedListener() {
+                @Override
+                public void onActiveSessionsChanged(MediaSessionManager manager) {
+                    try {
+                        java.lang.reflect.Method gas =
+                                MediaSessionManager.class.getMethod("getActiveSessions");
+                        java.util.List<?> sessions = (java.util.List<?>) gas.invoke(msm);
+                        for (Object info : sessions) {
+                            String pkg = (String) info.getClass().getMethod("getPackageName").invoke(info);
+                            if ("com.google.android.apps.youtube.music".equals(pkg)) {
+                                java.lang.reflect.Method gst =
+                                        info.getClass().getMethod("getSessionToken");
+                                MediaSession.Token token =
+                                        (MediaSession.Token) gst.invoke(info);
+                                mediaController = new MediaController(ConnectActivity.this, token);
+                                mediaController.registerCallback(callback, main);
+                                PlaybackState ps = mediaController.getPlaybackState();
+                                if (ps != null) {
+                                    main.post(() -> {
+                                        playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
+                                        statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
+                                    });
+                                }
+                                break;
+                            }
+                        }
+                    } catch (Exception ex) {
+                        android.util.Log.w(TAG, "Failed to get active sessions in listener", ex);
+                    }
+                }
+            }, main);
+        } catch (Exception e) {
+            android.util.Log.w(TAG, "Failed to register active sessions listener", e);
         }
     }
 
