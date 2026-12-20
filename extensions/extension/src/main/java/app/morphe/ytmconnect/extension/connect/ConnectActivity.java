@@ -517,8 +517,8 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
                 public void onActiveSessionsChanged(java.util.List<MediaController> controllers) {
                     try {
                         for (MediaController controller : controllers) {
-                            MediaSession.Token token = controller.getSessionToken();
-                            if (token != null && "com.google.android.apps.youtube.music".equals(token.getPackageName())) {
+                            if ("com.google.android.apps.youtube.music".equals(controller.getPackageName())) {
+                                MediaSession.Token token = controller.getSessionToken();
                                 mediaController = new MediaController(this, token);
                                 mediaController.registerCallback(callback, main);
                                 PlaybackState ps = mediaController.getPlaybackState();
