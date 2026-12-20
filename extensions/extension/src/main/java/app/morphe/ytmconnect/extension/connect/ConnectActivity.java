@@ -448,7 +448,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     @Override
     public void onVideoChanged(ConnectManager.PlayerState.Song song) {
         if (song != null && song.videoId != null && !song.videoId.equals(lastSyncedVideoId)) {
-            syncedToPhone = true;
             lastSyncedVideoId = song.videoId;
             // Load the same video on the phone's YouTube Music (true sync, no web link).
             if (mediaController != null) {
