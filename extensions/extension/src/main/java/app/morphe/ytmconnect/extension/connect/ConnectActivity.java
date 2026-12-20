@@ -503,21 +503,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         ConnectFloatingButtonService.start(activity);
     }
 
-    /** Last videoId synced to phone's YouTube Music, to avoid re-loading the same video. */
-    private String lastSyncedVideoId = null;
-
-    /** Pending retry to load a video after MediaController connects. */
-    private String pendingSyncVideoId = null;
-
-    /** Retry runnable for playFromMediaId when MediaController isn't ready yet. */
-    private final Runnable syncRetry = new Runnable() {
-        @Override
-        public void run() {
-            if (pendingSyncVideoId == null || mediaController == null) return;
-            mediaController.getTransportControls().playFromMediaId(pendingSyncVideoId, null);
-            pendingSyncVideoId = null;
-        }
-    };
 
     private final MediaController.Callback callback = new MediaController.Callback() {
         @Override
