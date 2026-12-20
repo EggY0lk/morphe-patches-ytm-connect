@@ -462,6 +462,31 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         }
     }
 
+    private final MediaController.Callback callback = new MediaController.Callback() {
+        @Override
+        public void onPlaybackStateChanged(PlaybackState state) {
+            if (state == null) return;
+            main.post(() -> {
+                playButton.setText(state.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
+                statusView.setText(state.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
+            });
+        }
+
+        @Override
+        public void onMetadataChanged(MediaMetadata metadata) {
+            if (metadata == null) return;
+            main.post(() -> {
+                String title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
+                String artist = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST);
+                StringBuilder sb = new StringBuilder();
+                if (title != null) sb.append(title);
+                if (artist != null) sb.append(" — ").append(artist);
+                if (sb.length() == 0) sb.append("No song");
+                nowPlayingView.setText(sb);
+            });
+        }
+    };
+
     /** Connect to YouTube Music's MediaSession using MediaSessionManager. */
     private void connectToYtMusicSession() {
         MediaSessionManager msm = (MediaSessionManager) getSystemService(Context.MEDIA_SESSION_SERVICE);
@@ -505,19 +530,12 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
             android.content.ComponentName cn = new android.content.ComponentName(this, ConnectActivity.class);
             addListener.invoke(msm, new MediaSessionManager.OnActiveSessionsChangedListener() {
                 @Override
-                public void onActiveSessionsChanged(MediaSessionManager manager) {
+                public void onActiveSessionsChanged(java.util.List<MediaController> controllers) {
                     try {
-                        java.lang.reflect.Method gas =
-                                MediaSessionManager.class.getMethod("getActiveSessions");
-                        java.util.List<?> sessions = (java.util.List<?>) gas.invoke(msm);
-                        for (Object info : sessions) {
-                            String pkg = (String) info.getClass().getMethod("getPackageName").invoke(info);
-                            if ("com.google.android.apps.youtube.music".equals(pkg)) {
-                                java.lang.reflect.Method gst =
-                                        info.getClass().getMethod("getSessionToken");
-                                MediaSession.Token token =
-                                        (MediaSession.Token) gst.invoke(info);
-                                mediaController = new MediaController(ConnectActivity.this, token);
+                        for (MediaController controller : controllers) {
+                            MediaSession.Token token = controller.getSessionToken();
+                            if (token != null && "com.google.android.apps.youtube.music".equals(token.getPackageName())) {
+                                mediaController = new MediaController(this, token);
                                 mediaController.registerCallback(callback, main);
                                 PlaybackState ps = mediaController.getPlaybackState();
                                 if (ps != null) {
@@ -538,17 +556,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
             android.util.Log.w(TAG, "Failed to register active sessions listener", e);
         }
     }
-
-    private final MediaController.Callback callback = new MediaController.Callback() {
-        @Override
-        public void onPlaybackStateChanged(PlaybackState state) {
-            if (state == null) return;
-            main.post(() -> {
-                playButton.setText(state.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
-                statusView.setText(state.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
-            });
-        }
-    };
 
     /** Holds a single ConnectManager instance bound to the application context. */
     public static class ConnectManagerHolder {
