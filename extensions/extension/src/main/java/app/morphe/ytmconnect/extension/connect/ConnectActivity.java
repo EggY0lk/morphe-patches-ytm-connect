@@ -68,8 +68,8 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
     private final Handler main = new Handler(Looper.getMainLooper());
 
-    /** Once true, desktop's current video has been loaded on the phone. Resets on reconnect. */
-    private boolean syncedToPhone = false;
+    /** Last videoId synced to phone's YouTube Music, to avoid re-loading the same video. */
+    private String lastSyncedVideoId = null;
 
     /** Request code for the Android 13+ post-notifications permission. */
     private static final int REQUEST_NOTIFICATION_PERMISSION = 1001;
@@ -387,6 +387,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     @Override
     public void onDisconnected() {
         syncedToPhone = false;
+        lastSyncedVideoId = null;
         statusView.setText("Disconnected");
         refreshUI();
         // Release MediaController
@@ -447,11 +448,18 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
     @Override
     public void onVideoChanged(ConnectManager.PlayerState.Song song) {
-        if (song != null && song.videoId != null && !syncedToPhone) {
+        if (song != null && song.videoId != null && !song.videoId.equals(lastSyncedVideoId)) {
             syncedToPhone = true;
+            lastSyncedVideoId = song.videoId;
             // Load the same video on the phone's YouTube Music (true sync, no web link).
             if (mediaController != null) {
                 mediaController.getTransportControls().playFromMediaId(song.videoId, null);
+            } else {
+                // MediaController not ready yet, try to connect
+                connectToYtMusicSession();
+                if (mediaController != null) {
+                    mediaController.getTransportControls().playFromMediaId(song.videoId, null);
+                }
             }
         }
     }

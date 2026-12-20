@@ -35,7 +35,7 @@ private val CONNECT_STRINGS = mapOf(
 private val connectResources = patch {
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->
-            val perms = setOf(
+            perms = setOf(
                 "android.permission.INTERNET",
                 "android.permission.ACCESS_WIFI_STATE",
                 "android.permission.CHANGE_WIFI_MULTICAST_STATE",
@@ -45,7 +45,8 @@ private val connectResources = patch {
                 "android.permission.ACCESS_NETWORK_STATE",
                 "android.permission.WAKE_LOCK",
                 "android.permission.SYSTEM_ALERT_WINDOW",
-                "android.permission.SYSTEM_OVERLAY_WINDOW"
+                "android.permission.SYSTEM_OVERLAY_WINDOW",
+                "android.permission.MEDIA_CONTENT_CONTROL"
             )
             val existing = manifest.elements("uses-permission")
                     .associateBy { it.attribute("android:name") ?: "" }
