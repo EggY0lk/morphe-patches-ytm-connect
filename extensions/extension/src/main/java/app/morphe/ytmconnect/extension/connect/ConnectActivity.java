@@ -38,6 +38,8 @@ import java.util.List;
  */
 public class ConnectActivity extends Activity implements ConnectManager.Listener {
 
+    private static final String TAG = "ConnectActivity";
+
     private ConnectManager manager;
     private List<String> deviceIds = new ArrayList<>();
     private List<String> deviceNames = new ArrayList<>();
