@@ -1,3 +1,11 @@
+## [1.2.6](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.5...v1.2.6) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **build:** getActiveSessions() returns RemoteSessionInfo on API 28+, not MediaController ([482d616](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/482d616d0d8c5cd4f43c3b000b92fcc9bf92bbf5))
+* **build:** remove getActiveSessions() block, keep only addOnActiveSessionsChangedListener() with List<MediaController> ([a3f0088](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/a3f0088e7e0ac30e7dce34a92261239fee9a243e))
+* **sync:** remove failing ezTokenPatch (fingerprint mismatch on v9.35.54); revert ConnectActivity to MediaSessionManager.getActiveSessions() + addOnActiveSessionsChangedListener() ([c81080f](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/c81080f55137f1d1b77792c0d63f6fe20049212b))
+
 ## [1.2.5](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.4...v1.2.5) (2026-12-20)
 
 ### 🐛 Bug Fixes

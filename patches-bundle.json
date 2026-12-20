@@ -1,9 +1,9 @@
 {
-  "created_at": "2026-12-20T15:33:39",
-  "description": "## [1.2.5](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.4...v1.2.5) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **build:** add Method import; escape $ in MediaSession$Token Kotlin string ([d14628b](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/d14628b689c707e830a668d6e89b603998a3874c))\n* **sync:** patch ez to expose MediaSession.Token via static field; ConnectActivity reads token via reflection for true Spotify Connect-style sync ([46e7a58](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/46e7a588be1aaceb9544bbfa55567f6a5b21a2d5))",
-  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.2.5/patches-1.2.5.mpp",
+  "created_at": "2026-12-20T16:06:26",
+  "description": "## [1.2.6](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.5...v1.2.6) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **build:** getActiveSessions() returns RemoteSessionInfo on API 28+, not MediaController ([482d616](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/482d616d0d8c5cd4f43c3b000b92fcc9bf92bbf5))\n* **build:** remove getActiveSessions() block, keep only addOnActiveSessionsChangedListener() with List<MediaController> ([a3f0088](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/a3f0088e7e0ac30e7dce34a92261239fee9a243e))\n* **sync:** remove failing ezTokenPatch (fingerprint mismatch on v9.35.54); revert ConnectActivity to MediaSessionManager.getActiveSessions() + addOnActiveSessionsChangedListener() ([c81080f](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/c81080f55137f1d1b77792c0d63f6fe20049212b))",
+  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.2.6/patches-1.2.6.mpp",
   "signature_download_url": "",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "patches": [
     {
       "name": "YouTube Music Connect",
