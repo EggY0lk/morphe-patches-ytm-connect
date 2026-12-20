@@ -115,7 +115,7 @@ val ezTokenPatch = patch {
         EzInitFingerprint.method.addInstructions(
             0,
             """
-            invoke-static {p0}, Lapp/morphe/ytmconnect/extension/connect/ConnectActivity;->registerEzInstance(Ldefpackage/ez;)V
+            invoke-static {p0}, Lapp/morphe/ytmconnect/extension/connect/ConnectActivity;->registerEzInstance(Ljava/lang/Object;)V
             """.trimIndent()
         )
     }

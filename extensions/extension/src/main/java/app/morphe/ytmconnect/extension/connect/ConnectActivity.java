@@ -527,10 +527,18 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     private void connectToYtMusicSession() {
         try {
             if (ezInstance == null) return;
-            Class<?> ezClass = Class.forName("defpackage.ez");
-            Field bField = ezClass.getDeclaredField("b");
-            bField.setAccessible(true);
-            Object tokenObj = bField.get(ezInstance);
+            // Use runtime class (not hardcoded name) to survive R8 obfuscation
+            Class<?> ezClass = ezInstance.getClass();
+            // Find field by type (MediaSessionCompat.Token), not by name — survives obfuscation
+            Object tokenObj = null;
+            for (Field f : ezClass.getDeclaredFields()) {
+                String typeName = f.getType().getName();
+                if (typeName != null && typeName.contains("MediaSessionCompat$Token")) {
+                    f.setAccessible(true);
+                    tokenObj = f.get(ezInstance);
+                    break;
+                }
+            }
             if (tokenObj == null) return;
 
             MediaSession.Token token = (MediaSession.Token) tokenObj;
