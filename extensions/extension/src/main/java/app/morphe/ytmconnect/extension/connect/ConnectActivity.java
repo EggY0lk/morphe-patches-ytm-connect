@@ -475,51 +475,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         }
     }
 
-    /** Holds the patched ez instance from YouTube Music (set via registerEzInstance hook). */
-    private static Object ezInstance = null;
-
-    /** Called from patched ez.<init> to register YT Music's MediaSession wrapper instance. */
-    public static void registerEzInstance(Object ez) {
-        ezInstance = ez;
-    }
-
-    private final MediaController.Callback callback = new MediaController.Callback() {
-        @Override
-        public void onPlaybackStateChanged(PlaybackState state) {
-            if (state == null) return;
-            main.post(() -> {
-                playButton.setText(state.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
-                statusView.setText(state.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
-            });
-        }
-    };
-
-    /** Connect to YouTube Music's MediaSession via the patched ez class. True sync — same player instance. */
-    private void connectToYtMusicSession() {
-        try {
-            if (ezInstance == null) return;
-            Class<?> ezClass = Class.forName("defpackage.ez");
-            Field bField = ezClass.getDeclaredField("b");
-            bField.setAccessible(true);
-            Object tokenObj = bField.get(ezInstance);
-            if (tokenObj == null) return;
-
-            MediaSession.Token token = (MediaSession.Token) tokenObj;
-            mediaController = new MediaController(this, token);
-            mediaController.registerCallback(callback, main);
-            PlaybackState ps = mediaController.getPlaybackState();
-            if (ps != null) {
-                main.post(() -> {
-                    playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
-                    statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
-                });
-            }
-            android.util.Log.d(TAG, "Connected to YT Music MediaSession via ez");
-        } catch (Exception e) {
-            android.util.Log.w(TAG, "Failed to connect to YT Music MediaSession via ez", e);
-        }
-    }
-
     /** Holds a single ConnectManager instance bound to the application context. */
     public static class ConnectManagerHolder {
         private static ConnectManager instance;
@@ -546,5 +501,66 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         }
         // Show floating button overlay on top of YouTube Music
         ConnectFloatingButtonService.start(activity);
+    }
+
+    /** Last videoId synced to phone's YouTube Music, to avoid re-loading the same video. */
+    private String lastSyncedVideoId = null;
+
+    /** Pending retry to load a video after MediaController connects. */
+    private String pendingSyncVideoId = null;
+
+    /** Retry runnable for playFromMediaId when MediaController isn't ready yet. */
+    private final Runnable syncRetry = new Runnable() {
+        @Override
+        public void run() {
+            if (pendingSyncVideoId == null || mediaController == null) return;
+            mediaController.getTransportControls().playFromMediaId(pendingSyncVideoId, null);
+            pendingSyncVideoId = null;
+        }
+    };
+
+    private final MediaController.Callback callback = new MediaController.Callback() {
+        @Override
+        public void onPlaybackStateChanged(PlaybackState state) {
+            if (state == null) return;
+            main.post(() -> {
+                playButton.setText(state.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
+                statusView.setText(state.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
+            });
+        }
+    };
+
+    /** Holds the patched ez instance from YouTube Music (set via registerEzInstance hook). */
+    private static Object ezInstance = null;
+
+    /** Called from patched ez.<init> to register YT Music's MediaSession wrapper instance. */
+    public static void registerEzInstance(Object ez) {
+        ezInstance = ez;
+    }
+
+    /** Connect to YouTube Music's MediaSession via the patched ez class. True sync — same player instance. */
+    private void connectToYtMusicSession() {
+        try {
+            if (ezInstance == null) return;
+            Class<?> ezClass = Class.forName("defpackage.ez");
+            Field bField = ezClass.getDeclaredField("b");
+            bField.setAccessible(true);
+            Object tokenObj = bField.get(ezInstance);
+            if (tokenObj == null) return;
+
+            MediaSession.Token token = (MediaSession.Token) tokenObj;
+            mediaController = new MediaController(this, token);
+            mediaController.registerCallback(callback, main);
+            PlaybackState ps = mediaController.getPlaybackState();
+            if (ps != null) {
+                main.post(() -> {
+                    playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
+                    statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
+                });
+            }
+            android.util.Log.d(TAG, "Connected to YT Music MediaSession via ez");
+        } catch (Exception e) {
+            android.util.Log.w(TAG, "Failed to connect to YT Music MediaSession via ez", e);
+        }
     }
 }

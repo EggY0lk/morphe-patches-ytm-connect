@@ -4,7 +4,6 @@ import app.morphe.patcher.Fingerprint
 
 /** Fingerprint for YouTube Music's ez.<init> (obfuscated MediaSession wrapper). */
 val EzInitFingerprint = Fingerprint(
-    definingClass = "Ldefpackage/ez;",
     name = "<init>",
     returnType = "V",
     parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;"),
@@ -12,7 +11,6 @@ val EzInitFingerprint = Fingerprint(
 
 /** Fingerprint for YouTube Music's ez.a() - returns the ex callback wrapper. */
 val EzGetExFingerprint = Fingerprint(
-    definingClass = "Ldefpackage/ez;",
     name = "a",
     returnType = "Ldefpackage/ex;",
     parameters = emptyList(),
