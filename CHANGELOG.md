@@ -1,3 +1,9 @@
+## [1.2.4](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.3...v1.2.4) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **sync:** add retry mechanism for playFromMediaId when MediaController isn't ready yet ([e967179](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/e967179c459ff3cc2e1858f0f8e062ab51b5ca77))
+
 ## [1.2.3](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.2...v1.2.3) (2026-12-20)
 
 ### 🐛 Bug Fixes
