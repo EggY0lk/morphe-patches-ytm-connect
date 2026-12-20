@@ -19,9 +19,9 @@ import android.widget.TextView;
 
 import android.media.session.MediaController;
 import android.media.session.MediaSession;
+import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
 
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -486,35 +486,65 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         }
     };
 
-    /** Connect to YouTube Music's MediaSession via the patched ez class. True sync — same player instance. */
+    /** Connect to YouTube Music's MediaSession using MediaSessionManager. True sync — same player instance. */
     private void connectToYtMusicSession() {
+        MediaSessionManager msm = (MediaSessionManager) getSystemService(Context.MEDIA_SESSION_SERVICE);
+        if (msm == null) return;
+
+        // Register listener for when YT Music's MediaSession becomes active (API 28+)
         try {
-            Class<?> ezClass = Class.forName("defpackage.ez");
-            Method getInstance = ezClass.getMethod("getConnectInstance");
-            Object ezInstance = getInstance.invoke(null);
-            if (ezInstance == null) {
-                android.util.Log.w(TAG, "ez instance is null");
-                return;
+            android.content.ComponentName cn = new android.content.ComponentName(this, ConnectActivity.class);
+            msm.addOnActiveSessionsChangedListener(
+                    new MediaSessionManager.OnActiveSessionsChangedListener() {
+                        @Override
+                        public void onActiveSessionsChanged(java.util.List<MediaController> controllers) {
+                            try {
+                                for (MediaController controller : controllers) {
+                                    if ("com.google.android.apps.youtube.music".equals(controller.getPackageName())) {
+                                        MediaSession.Token token = controller.getSessionToken();
+                                        mediaController = new MediaController(ConnectActivity.this, token);
+                                        mediaController.registerCallback(callback, main);
+                                        PlaybackState ps = mediaController.getPlaybackState();
+                                        if (ps != null) {
+                                            main.post(() -> {
+                                                playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
+                                                statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
+                                            });
+                                        }
+                                        android.util.Log.d(TAG, "Connected to YT Music MediaSession via MediaSessionManager");
+                                        break;
+                                    }
+                                }
+                            } catch (Exception ex) {
+                                android.util.Log.w(TAG, "Failed to get active sessions in listener", ex);
+                            }
+                        }
+                    }, cn, main);
+
+            // Also try getActiveSessions() immediately (in case session already exists)
+            try {
+                java.util.List<MediaController> sessions = msm.getActiveSessions();
+                for (MediaController controller : sessions) {
+                    if ("com.google.android.apps.youtube.music".equals(controller.getPackageName())) {
+                        MediaSession.Token token = controller.getSessionToken();
+                        mediaController = new MediaController(this, token);
+                        mediaController.registerCallback(callback, main);
+                        PlaybackState ps = mediaController.getPlaybackState();
+                        if (ps != null) {
+                            main.post(() -> {
+                                playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
+                                statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
+                            });
+                        }
+                        android.util.Log.d(TAG, "Found YT Music MediaSession via getActiveSessions()");
+                        break;
+                    }
+                }
+            } catch (Exception e) {
+                android.util.Log.w(TAG, "getActiveSessions() failed", e);
             }
-            Method getSessionToken = ezClass.getMethod("getSessionToken");
-            Object tokenObj = getSessionToken.invoke(ezInstance);
-            if (tokenObj == null) {
-                android.util.Log.w(TAG, "ez.getSessionToken() returned null");
-                return;
-            }
-            MediaSession.Token token = (MediaSession.Token) tokenObj;
-            mediaController = new MediaController(this, token);
-            mediaController.registerCallback(callback, main);
-            PlaybackState ps = mediaController.getPlaybackState();
-            if (ps != null) {
-                main.post(() -> {
-                    playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
-                    statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
-                });
-            }
-            android.util.Log.d(TAG, "Connected to YT Music MediaSession via ez");
         } catch (Exception e) {
-            android.util.Log.w(TAG, "Failed to connect to YT Music MediaSession via ez", e);
+            android.util.Log.w(TAG, "Failed to register active sessions listener", e);
         }
     }
 
