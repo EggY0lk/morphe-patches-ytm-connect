@@ -1,3 +1,11 @@
+## [1.2.2](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.1...v1.2.2) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **build:** remove leftover syncedToPhone reference ([bce6ab4](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/bce6ab41d1ce2da2c848c4176186d8dc2150be16))
+* **build:** remove leftover syncedToPhone refs; fix perms val declaration ([f7936cc](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/f7936ccc18cba23ab60401f1f6f58bcdba7cc8fe))
+* **sync:** use lastSyncedVideoId instead of one-time flag; retry MediaController connection on each song change; add MEDIA_CONTENT_CONTROL permission ([5522634](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/5522634ce225a24aaa9a074dd50341917ebbce5e))
+
 ## [1.2.1-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.0...v1.2.1-dev.1) (2026-12-20)
 
 ### 🐛 Bug Fixes
