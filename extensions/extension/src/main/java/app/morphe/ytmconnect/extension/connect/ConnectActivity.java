@@ -520,29 +520,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
                             }
                         }
                     }, cn, main);
-
-            // Also try getActiveSessions() immediately (in case session already exists)
-            try {
-                java.util.List<MediaSessionManager.RemoteSessionInfo> sessions = msm.getActiveSessions();
-                for (MediaSessionManager.RemoteSessionInfo info : sessions) {
-                    if ("com.google.android.apps.youtube.music".equals(info.getPackageName())) {
-                        MediaSession.Token token = info.getSessionToken();
-                        mediaController = new MediaController(this, token);
-                        mediaController.registerCallback(callback, main);
-                        PlaybackState ps = mediaController.getPlaybackState();
-                        if (ps != null) {
-                            main.post(() -> {
-                                playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
-                                statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
-                            });
-                        }
-                        android.util.Log.d(TAG, "Found YT Music MediaSession via getActiveSessions()");
-                        break;
-                    }
-                }
-            } catch (Exception e) {
-                android.util.Log.w(TAG, "getActiveSessions() failed", e);
-            }
         } catch (Exception e) {
             android.util.Log.w(TAG, "Failed to register active sessions listener", e);
         }
