@@ -1,3 +1,9 @@
+## [1.2.7](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.6...v1.2.7) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **sync:** patch ez.<init> to register instance with ConnectActivity; read ez.b field (MediaSession.Token) via reflection for true Spotify Connect-style sync ([afb1a14](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/afb1a147cf8f53551c1616609d838d18fb364157))
+
 ## [1.2.6](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.5...v1.2.6) (2026-12-20)
 
 ### 🐛 Bug Fixes
