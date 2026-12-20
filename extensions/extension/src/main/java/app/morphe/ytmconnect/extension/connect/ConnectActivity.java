@@ -511,35 +511,10 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         }
     };
 
-    /** Connect to YouTube Music's MediaSession using MediaSessionManager.getActiveSessions().
-     *  YT Music's own MediaSession IS returned by this API when a song is playing.
-     *  True sync — same player instance, no web link. */
+    /** Connect to YouTube Music's MediaSession using MediaSessionManager. True sync — same player instance. */
     private void connectToYtMusicSession() {
         MediaSessionManager msm = (MediaSessionManager) getSystemService(Context.MEDIA_SESSION_SERVICE);
         if (msm == null) return;
-
-        // Try getActiveSessions() immediately (in case session already exists)
-        try {
-            List<MediaSessionManager.RemoteSessionInfo> sessions = msm.getActiveSessions();
-            for (MediaSessionManager.RemoteSessionInfo info : sessions) {
-                if ("com.google.android.apps.youtube.music".equals(info.getPackageName())) {
-                    MediaSession.Token token = info.getSessionToken();
-                    mediaController = new MediaController(this, token);
-                    mediaController.registerCallback(callback, main);
-                    PlaybackState ps = mediaController.getPlaybackState();
-                    if (ps != null) {
-                        main.post(() -> {
-                            playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
-                            statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
-                        });
-                    }
-                    android.util.Log.d(TAG, "Connected to YT Music MediaSession via getActiveSessions()");
-                    return;
-                }
-            }
-        } catch (Exception e) {
-            android.util.Log.w(TAG, "getActiveSessions() failed", e);
-        }
 
         // Register listener for when YT Music's MediaSession becomes active (API 28+)
         try {
