@@ -1,3 +1,10 @@
+## [1.2.5](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.4...v1.2.5) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **build:** add Method import; escape $ in MediaSession$Token Kotlin string ([d14628b](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/d14628b689c707e830a668d6e89b603998a3874c))
+* **sync:** patch ez to expose MediaSession.Token via static field; ConnectActivity reads token via reflection for true Spotify Connect-style sync ([46e7a58](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/46e7a588be1aaceb9544bbfa55567f6a5b21a2d5))
+
 ## [1.2.4](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.3...v1.2.4) (2026-12-20)
 
 ### 🐛 Bug Fixes
