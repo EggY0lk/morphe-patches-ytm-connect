@@ -19,9 +19,9 @@ import android.widget.TextView;
 
 import android.media.session.MediaController;
 import android.media.session.MediaSession;
+import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -70,20 +70,17 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     private String lastSyncedVideoId = null;
 
     /** Pending retry to load a video after MediaController connects. */
-    private String pendingSyncVideoId = null;
+    private String pendingSyncedVideoId = null;
 
     /** Retry runnable for playFromMediaId when MediaController isn't ready yet. */
     private final Runnable syncRetry = new Runnable() {
         @Override
         public void run() {
-            if (pendingSyncVideoId == null || mediaController == null) return;
-            mediaController.getTransportControls().playFromMediaId(pendingSyncVideoId, null);
-            pendingSyncVideoId = null;
+            if (pendingSyncedVideoId == null || mediaController == null) return;
+            mediaController.getTransportControls().playFromMediaId(pendingSyncedVideoId, null);
+            pendingSyncedVideoId = null;
         }
     };
-
-    /** Request code for the Android 13+ post-notifications permission. */
-    private static final int REQUEST_NOTIFICATION_PERMISSION = 1001;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -398,7 +395,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     @Override
     public void onDisconnected() {
         lastSyncedVideoId = null;
-        pendingSyncVideoId = null;
+        pendingSyncedVideoId = null;
         main.removeCallbacks(syncRetry);
         statusView.setText("Disconnected");
         refreshUI();
@@ -468,7 +465,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
             } else {
                 // MediaController not ready yet, try to connect and retry
                 connectToYtMusicSession();
-                pendingSyncVideoId = song.videoId;
+                pendingSyncedVideoId = song.videoId;
                 main.removeCallbacks(syncRetry);
                 main.postDelayed(syncRetry, 1000);
             }
@@ -503,7 +500,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         ConnectFloatingButtonService.start(activity);
     }
 
-
     private final MediaController.Callback callback = new MediaController.Callback() {
         @Override
         public void onPlaybackStateChanged(PlaybackState state) {
@@ -515,45 +511,67 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         }
     };
 
-    /** Holds the patched ez instance from YouTube Music (set via registerEzInstance hook). */
-    private static Object ezInstance = null;
-
-    /** Called from patched ez.<init> to register YT Music's MediaSession wrapper instance. */
-    public static void registerEzInstance(Object ez) {
-        ezInstance = ez;
-    }
-
-    /** Connect to YouTube Music's MediaSession via the patched ez class. True sync — same player instance. */
+    /** Connect to YouTube Music's MediaSession using MediaSessionManager.getActiveSessions().
+     *  YT Music's own MediaSession IS returned by this API when a song is playing.
+     *  True sync — same player instance, no web link. */
     private void connectToYtMusicSession() {
+        MediaSessionManager msm = (MediaSessionManager) getSystemService(Context.MEDIA_SESSION_SERVICE);
+        if (msm == null) return;
+
+        // Try getActiveSessions() immediately (in case session already exists)
         try {
-            if (ezInstance == null) return;
-            // Use runtime class (not hardcoded name) to survive R8 obfuscation
-            Class<?> ezClass = ezInstance.getClass();
-            // Find field by type (MediaSessionCompat.Token), not by name — survives obfuscation
-            Object tokenObj = null;
-            for (Field f : ezClass.getDeclaredFields()) {
-                String typeName = f.getType().getName();
-                if (typeName != null && typeName.contains("MediaSessionCompat$Token")) {
-                    f.setAccessible(true);
-                    tokenObj = f.get(ezInstance);
-                    break;
+            List<MediaSessionManager.RemoteSessionInfo> sessions = msm.getActiveSessions();
+            for (MediaSessionManager.RemoteSessionInfo info : sessions) {
+                if ("com.google.android.apps.youtube.music".equals(info.getPackageName())) {
+                    MediaSession.Token token = info.getSessionToken();
+                    mediaController = new MediaController(this, token);
+                    mediaController.registerCallback(callback, main);
+                    PlaybackState ps = mediaController.getPlaybackState();
+                    if (ps != null) {
+                        main.post(() -> {
+                            playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
+                            statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
+                        });
+                    }
+                    android.util.Log.d(TAG, "Connected to YT Music MediaSession via getActiveSessions()");
+                    return;
                 }
             }
-            if (tokenObj == null) return;
-
-            MediaSession.Token token = (MediaSession.Token) tokenObj;
-            mediaController = new MediaController(this, token);
-            mediaController.registerCallback(callback, main);
-            PlaybackState ps = mediaController.getPlaybackState();
-            if (ps != null) {
-                main.post(() -> {
-                    playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
-                    statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
-                });
-            }
-            android.util.Log.d(TAG, "Connected to YT Music MediaSession via ez");
         } catch (Exception e) {
-            android.util.Log.w(TAG, "Failed to connect to YT Music MediaSession via ez", e);
+            android.util.Log.w(TAG, "getActiveSessions() failed", e);
+        }
+
+        // Register listener for when YT Music's MediaSession becomes active (API 28+)
+        try {
+            android.content.ComponentName cn = new android.content.ComponentName(this, ConnectActivity.class);
+            msm.addOnActiveSessionsChangedListener(
+                    new MediaSessionManager.OnActiveSessionsChangedListener() {
+                        @Override
+                        public void onActiveSessionsChanged(List<MediaController> controllers) {
+                            try {
+                                for (MediaController controller : controllers) {
+                                    if ("com.google.android.apps.youtube.music".equals(controller.getPackageName())) {
+                                        MediaSession.Token token = controller.getSessionToken();
+                                        mediaController = new MediaController(ConnectActivity.this, token);
+                                        mediaController.registerCallback(callback, main);
+                                        PlaybackState ps = mediaController.getPlaybackState();
+                                        if (ps != null) {
+                                            main.post(() -> {
+                                                playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
+                                                statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
+                                            });
+                                        }
+                                        android.util.Log.d(TAG, "Connected to YT Music MediaSession via listener");
+                                        break;
+                                    }
+                                }
+                            } catch (Exception ex) {
+                                android.util.Log.w(TAG, "Failed to get active sessions in listener", ex);
+                            }
+                        }
+                    }, cn, main);
+        } catch (Exception e) {
+            android.util.Log.w(TAG, "Failed to register active sessions listener", e);
         }
     }
 }
