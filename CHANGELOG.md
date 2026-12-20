@@ -1,3 +1,10 @@
+## [1.2.8](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.7...v1.2.8) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **build:** remove duplicate field declarations from ConnectActivity.java ([6196d61](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/6196d611efdc98ee2190017bfcd64f1a4c8d51b0))
+* **sync:** patch ez.<init> without definingClass so fingerprint matches across obfuscation; ConnectActivity reads ez.b field via reflection ([b63337d](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/b63337d6230a581fab2321755b44cb31fcbf9d42))
+
 ## [1.2.7](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.6...v1.2.7) (2026-12-20)
 
 ### 🐛 Bug Fixes
