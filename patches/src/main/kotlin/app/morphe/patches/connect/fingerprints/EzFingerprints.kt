@@ -22,6 +22,6 @@ val EzGetExFingerprint = Fingerprint(
 val EzGetSessionTokenFingerprint = Fingerprint(
     definingClass = "Ldefpackage/ez;",
     name = "getSessionToken",
-    returnType = "Landroid/media/session/MediaSession$Token;",
+    returnType = "Landroid/media/session/MediaSession\$Token;",
     parameters = emptyList(),
 )
