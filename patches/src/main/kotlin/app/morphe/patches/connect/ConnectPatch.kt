@@ -3,6 +3,9 @@ package app.morphe.patches.connect
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patches.connect.fingerprints.EzGetSessionTokenFingerprint
+import app.morphe.patches.connect.fingerprints.EzGetExFingerprint
+import app.morphe.patches.connect.fingerprints.EzInitFingerprint
 import app.morphe.patches.connect.fingerprints.MusicActivityOnCreateFingerprint
 import app.morphe.patches.connect.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 
@@ -107,6 +110,25 @@ private val connectResources = patch {
     }
 }
 
+/** Patch ez to expose its MediaSession.Token for ConnectActivity true sync. */
+val ezTokenPatch = patch {
+    dependsOn(connectResources)
+    execute {
+        EzInitFingerprint.method.addInstructions(
+            0,
+            """
+            .field public static sConnectInstance:Ldefpackage/ez;
+            .method public static getConnectInstance()Ldefpackage/ez;
+                .registers 1
+                sget-object v0, Ldefpackage/ez;->sConnectInstance:Ldefpackage/ez;
+                return-object v0
+            .end method
+            sput-object {p0}, Ldefpackage/ez;->sConnectInstance:Ldefpackage/ez;
+            """.trimIndent()
+        )
+    }
+}
+
 /** YouTube Music Connect: discover Pear Desktop players on the LAN and remote-control playback. */
 val youTubeMusicConnectPatch = patch(
     name = "YouTube Music Connect",
@@ -117,6 +139,7 @@ val youTubeMusicConnectPatch = patch(
 
     dependsOn(
         connectResources,
+        ezTokenPatch,
     )
 
     extendWith("extensions/extension.mpe")
