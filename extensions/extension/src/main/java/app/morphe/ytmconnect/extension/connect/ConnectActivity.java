@@ -386,7 +386,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
     @Override
     public void onDisconnected() {
-        syncedToPhone = false;
         lastSyncedVideoId = null;
         statusView.setText("Disconnected");
         refreshUI();

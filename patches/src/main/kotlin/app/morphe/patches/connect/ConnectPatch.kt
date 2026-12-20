@@ -35,7 +35,7 @@ private val CONNECT_STRINGS = mapOf(
 private val connectResources = patch {
     execute {
         resourceXml("AndroidManifest.xml").use { manifest ->
-            perms = setOf(
+            val perms = setOf(
                 "android.permission.INTERNET",
                 "android.permission.ACCESS_WIFI_STATE",
                 "android.permission.CHANGE_WIFI_MULTICAST_STATE",
