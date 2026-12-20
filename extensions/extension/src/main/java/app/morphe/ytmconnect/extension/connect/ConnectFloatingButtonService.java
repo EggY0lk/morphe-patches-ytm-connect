@@ -9,6 +9,9 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.Toast;
+
+import android.media.session.MediaController;
 
 /**
  * Floating button overlay service. Shows a small "Connect" button on top of YouTube Music
@@ -45,16 +48,21 @@ public class ConnectFloatingButtonService extends Service {
         if (floatingButton != null) return;
 
         windowManager = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
+        if (windowManager == null) {
+            android.util.Log.e("ConnectFloatingButtonService", "WindowManager is null");
+            return;
+        }
 
         Button btn = new Button(this);
         btn.setText("Connect");
         btn.setTextColor(0xFFFFFFFF);
+        btn.setBackgroundResource(android.R.drawable.btn_default);
         floatingButton = btn;
 
         WindowManager.LayoutParams params = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.WRAP_CONTENT,
-                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                getOverlayType(),
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
                 PixelFormat.TRANSLUCENT);
 
@@ -70,15 +78,29 @@ public class ConnectFloatingButtonService extends Service {
 
         try {
             windowManager.addView(floatingButton, params);
+            android.util.Log.d("ConnectFloatingButtonService", "Floating button added successfully");
         } catch (Exception e) {
+            android.util.Log.e("ConnectFloatingButtonService", "Failed to add floating button view", e);
             floatingButton = null;
             windowManager = null;
         }
     }
 
+    private int getOverlayType() {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            return WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
+        } else {
+            return WindowManager.LayoutParams.TYPE_PHONE;
+        }
+    }
+
     private void hideFloatingButton() {
         if (floatingButton != null && windowManager != null) {
-            windowManager.removeView(floatingButton);
+            try {
+                windowManager.removeView(floatingButton);
+            } catch (Exception e) {
+                android.util.Log.e("ConnectFloatingButtonService", "Failed to remove floating button", e);
+            }
             floatingButton = null;
         }
     }
