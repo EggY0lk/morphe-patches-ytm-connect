@@ -1,3 +1,15 @@
+## [1.2.3](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.2...v1.2.3) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **build:** add MediaMetadata import ([0513483](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/0513483cb1b98dc0decebdbe25fd52de97ed36b6))
+* **build:** fix MediaSessionManager.OnActiveSessionsChangedListener signature ([243537d](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/243537d556027d0d450ac5bea9427a91eb88e3f1))
+* **build:** remove getActiveSessions, use only addOnActiveSessionsChangedListener ([6e9f1b3](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/6e9f1b3838cf1cfc24056788614c15d99eb1bc8e))
+* **build:** remove MediaMetadata import and onMetadataChanged; remove duplicate imports ([3f6e6bd](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/3f6e6bd6dfcf8bdf921a77b8258d6f922d601581))
+* **build:** use controller.getPackageName() instead of token.getPackageName() ([430f6fb](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/430f6fb035a9da59a0c4ac9e55720a114b432848))
+* **build:** use direct API calls instead of reflection for MediaSessionManager ([3116395](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/3116395d599fbaa3f14f51d32af39386d75af82c))
+* **sync:** use MediaSessionManager.addOnActiveSessionsChangedListener() to detect YT Music session when it becomes active ([ac2840f](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/ac2840fdaa79177ae0c50d87ee2a4349a7da1961))
+
 ## [1.2.2](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.1...v1.2.2) (2026-12-20)
 
 ### 🐛 Bug Fixes
