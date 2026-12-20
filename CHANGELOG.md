@@ -1,3 +1,9 @@
+## [1.2.10](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.9...v1.2.10) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **sync:** hook ez.a() instead of ez.<init>() - this is fully initialized in non-constructor, can pass as Object; fixes VerifyError on device ([490c021](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/490c0213f1711f2a172ce87dc780c1d829ca80bf))
+
 ## [1.2.9](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.8...v1.2.9) (2026-12-20)
 
 ### 🐛 Bug Fixes
