@@ -17,7 +17,12 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
+import android.os.Handler;
+import android.os.Looper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,6 +60,9 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     private Button connectManually;
 
     private ListView devicesList;
+
+    /** MediaController connected to YouTube Music's MediaSession (true sync). */
+    private MediaController mediaController;
 
     private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -162,19 +170,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         manager = ConnectManagerHolder.get(getApplication());
         manager.addListener(this);
 
-        // Set up MediaSessionBridge to control phone's YT Music playback (true sync).
-        MediaSessionBridge.setListener(new MediaSessionBridge.Listener() {
-            @Override
-            public void onPlaybackState(android.media.session.PlaybackState state) {
-                if (state == null) return;
-                main.post(() -> {
-                    playButton.setText(state.getState() == android.media.session.PlaybackState.STATE_PLAYING ? "Pause" : "Play");
-                    statusView.setText(state.getState() == android.media.session.PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
-                });
-            }
-        });
-        MediaSessionBridge.setContext(getApplication());
-
         connectEnabled.setChecked(manager.isEnabled());
         // Attach after setChecked() so the initial state does not trigger connect/service starts.
         connectEnabled.setOnCheckedChangeListener((buttonView, isChecked) -> {
@@ -238,15 +233,15 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
         prevButton.setOnClickListener(v -> {
             manager.sendPrevious();
-            MediaSessionBridge.skipToPrevious();
+            if (mediaController != null) mediaController.getTransportControls().skipToPrevious();
         });
         playButton.setOnClickListener(v -> {
             manager.sendTogglePlay();
-            MediaSessionBridge.togglePlay();
+            if (mediaController != null) mediaController.getTransportControls().play();
         });
         nextButton.setOnClickListener(v -> {
             manager.sendNext();
-            MediaSessionBridge.skipToNext();
+            if (mediaController != null) mediaController.getTransportControls().skipToNext();
         });
         muteButton.setOnClickListener(v -> manager.sendMuteUnmute());
 
@@ -383,6 +378,8 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     public void onConnected(String deviceId) {
         statusView.setText("Connected");
         refreshUI();
+        // Connect to YouTube Music's MediaSession for true sync
+        connectToYtMusicSession();
     }
 
     @Override
@@ -390,6 +387,11 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         syncedToPhone = false;
         statusView.setText("Disconnected");
         refreshUI();
+        // Release MediaController
+        if (mediaController != null) {
+            mediaController.unregisterCallback(callback);
+            mediaController = null;
+        }
     }
 
     @Override
@@ -446,9 +448,45 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         if (song != null && song.videoId != null && !syncedToPhone) {
             syncedToPhone = true;
             // Load the same video on the phone's YouTube Music (true sync, no web link).
-            MediaSessionBridge.loadVideo(song.videoId);
+            if (mediaController != null) {
+                mediaController.getTransportControls().playFromMediaId(song.videoId, null);
+            }
         }
     }
+
+    /** Connect to YouTube Music's MediaSession using MediaSessionManager.getActiveSessions(). */
+    private void connectToYtMusicSession() {
+        MediaSessionManager msm = (MediaSessionManager) getSystemService(Context.MEDIA_SESSION_SERVICE);
+        if (msm == null) return;
+        List<MediaSessionManager.RemoteSessionInfo> sessions = msm.getActiveSessions();
+        for (MediaSessionManager.RemoteSessionInfo info : sessions) {
+            if ("com.google.android.apps.youtube.music".equals(info.getPackageName())) {
+                mediaController = msm.getMediaController(info.getSessionToken());
+                if (mediaController != null) {
+                    mediaController.registerCallback(callback, main);
+                    PlaybackState ps = mediaController.getPlaybackState();
+                    if (ps != null) {
+                        main.post(() -> {
+                            playButton.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
+                            statusView.setText(ps.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
+                        });
+                    }
+                }
+                break;
+            }
+        }
+    }
+
+    private final MediaController.Callback callback = new MediaController.Callback() {
+        @Override
+        public void onPlaybackStateChanged(PlaybackState state) {
+            if (state == null) return;
+            main.post(() -> {
+                playButton.setText(state.getState() == PlaybackState.STATE_PLAYING ? "Pause" : "Play");
+                statusView.setText(state.getState() == PlaybackState.STATE_PLAYING ? "Playing" : "Paused");
+            });
+        }
+    };
 
     /** Holds a single ConnectManager instance bound to the application context. */
     public static class ConnectManagerHolder {
