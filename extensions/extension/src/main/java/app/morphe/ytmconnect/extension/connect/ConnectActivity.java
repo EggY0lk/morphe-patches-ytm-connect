@@ -523,10 +523,10 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
             // Also try getActiveSessions() immediately (in case session already exists)
             try {
-                java.util.List<MediaController> sessions = msm.getActiveSessions();
-                for (MediaController controller : sessions) {
-                    if ("com.google.android.apps.youtube.music".equals(controller.getPackageName())) {
-                        MediaSession.Token token = controller.getSessionToken();
+                java.util.List<MediaSessionManager.RemoteSessionInfo> sessions = msm.getActiveSessions();
+                for (MediaSessionManager.RemoteSessionInfo info : sessions) {
+                    if ("com.google.android.apps.youtube.music".equals(info.getPackageName())) {
+                        MediaSession.Token token = info.getSessionToken();
                         mediaController = new MediaController(this, token);
                         mediaController.registerCallback(callback, main);
                         PlaybackState ps = mediaController.getPlaybackState();
