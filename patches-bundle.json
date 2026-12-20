@@ -1,9 +1,9 @@
 {
-  "created_at": "2026-12-20T16:59:14",
-  "description": "## [1.2.8](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.7...v1.2.8) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **build:** remove duplicate field declarations from ConnectActivity.java ([6196d61](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/6196d611efdc98ee2190017bfcd64f1a4c8d51b0))\n* **sync:** patch ez.<init> without definingClass so fingerprint matches across obfuscation; ConnectActivity reads ez.b field via reflection ([b63337d](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/b63337d6230a581fab2321755b44cb31fcbf9d42))",
-  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.2.8/patches-1.2.8.mpp",
+  "created_at": "2026-12-20T17:05:36",
+  "description": "## [1.2.9-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.8...v1.2.9-dev.1) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **sync:** REA-based ez hook — use runtime class getClass() and find MediaSessionCompat.Token field by type; smali uses Object type to survive R8 obfuscation ([0638092](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/06380929ac048d8dc5b04def86e218143f0846d8))",
+  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.2.9-dev.1/patches-1.2.9-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.2.8",
+  "version": "1.2.9-dev.1",
   "patches": [
     {
       "name": "YouTube Music Connect",

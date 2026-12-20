@@ -1,3 +1,9 @@
+## [1.2.9-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.8...v1.2.9-dev.1) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **sync:** REA-based ez hook — use runtime class getClass() and find MediaSessionCompat.Token field by type; smali uses Object type to survive R8 obfuscation ([0638092](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/06380929ac048d8dc5b04def86e218143f0846d8))
+
 ## [1.2.8](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.7...v1.2.8) (2026-12-20)
 
 ### 🐛 Bug Fixes
