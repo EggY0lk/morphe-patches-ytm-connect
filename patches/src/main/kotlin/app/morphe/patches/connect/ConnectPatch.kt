@@ -121,7 +121,11 @@ val EzGFingerprint = app.morphe.patcher.Fingerprint(
 val ezTokenPatch = patch {
     dependsOn(connectResources)
     execute {
-        EzGFingerprint.addInstructions(
+        app.morphe.patcher.Fingerprint(
+            name = "g",
+            returnType = "Landroid/media/session/MediaSession;",
+            parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;"),
+        ).method.addInstructions(
             0,
             """
             invoke-static {p0}, Lapp/morphe/ytmconnect/extension/connect/ConnectActivity;->registerEzInstance(Ljava/lang/Object;)V
