@@ -121,7 +121,7 @@ val EzGFingerprint = app.morphe.patcher.Fingerprint(
 val ezTokenPatch = patch {
     dependsOn(connectResources)
     execute {
-        EzGFingerprint.method.addInstructions(
+        EzGFingerprint.addInstructions(
             0,
             """
             invoke-static {p0}, Lapp/morphe/ytmconnect/extension/connect/ConnectActivity;->registerEzInstance(Ljava/lang/Object;)V
