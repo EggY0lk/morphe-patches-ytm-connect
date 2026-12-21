@@ -1,9 +1,9 @@
 {
-  "created_at": "2026-12-21T06:10:41",
-  "description": "## [1.2.12-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.11...v1.2.12-dev.1) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* **connect:** fix reconnect loop - scheduleReconnect() now updates delay instead of returning early when reconnecting; attemptReconnect() no longer double-schedules itself ([b4eb707](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/b4eb707c1dde5a41915ed2c6a7cfcea253504ae8))",
-  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.2.12-dev.1/patches-1.2.12-dev.1.mpp",
+  "created_at": "2026-12-21T06:40:04",
+  "description": "## [1.2.12-dev.2](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.12-dev.1...v1.2.12-dev.2) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* **connect:** limit reconnect attempts to 10, discovery candidate fallback to scheduleReconnect, stop stuck reconnect loop on old IP ([5160828](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/51608284c15d9b005cbc0a5b9f1813361e9d42db))",
+  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.2.12-dev.2/patches-1.2.12-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.2.12-dev.1",
+  "version": "1.2.12-dev.2",
   "patches": [
     {
       "name": "YouTube Music Connect",
