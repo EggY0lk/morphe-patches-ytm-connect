@@ -1,16 +1,10 @@
-## [1.2.13-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.12...v1.2.13-dev.1) (2026-12-21)
+## [1.2.13](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.12...v1.2.13) (2026-12-21)
 
 ### 🐛 Bug Fixes
 
 * **connect:** limit reconnect attempts to 10, discovery candidate fallback to scheduleReconnect, stop stuck reconnect loop on old IP ([5160828](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/51608284c15d9b005cbc0a5b9f1813361e9d42db))
 
-## [1.2.12-dev.2](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.12-dev.1...v1.2.12-dev.2) (2026-12-21)
-
-### 🐛 Bug Fixes
-
-* **connect:** limit reconnect attempts to 10, discovery candidate fallback to scheduleReconnect, stop stuck reconnect loop on old IP ([5160828](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/51608284c15d9b005cbc0a5b9f1813361e9d42db))
-
-## [1.2.12-dev.1](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.11...v1.2.12-dev.1) (2026-12-21)
+## [1.2.12](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.11...v1.2.12) (2026-12-21)
 
 ### 🐛 Bug Fixes
 
