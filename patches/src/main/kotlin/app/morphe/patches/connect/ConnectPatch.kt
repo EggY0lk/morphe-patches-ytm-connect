@@ -1,5 +1,6 @@
 package app.morphe.patches.connect
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.connect.fingerprints.MusicActivityOnCreateFingerprint
