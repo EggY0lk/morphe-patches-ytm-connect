@@ -53,6 +53,7 @@ public class ConnectManager {
     private static final long RECONNECT_BASE_MS = 1_000;
     private static final long RECONNECT_MAX_MS = 30_000;
     private static final int RECONNECT_JITTER_MS = 1_000;
+    private static final int MAX_RECONNECT_ATTEMPTS = 10;
 
     private final Context context;
     private final SharedPreferences prefs;
@@ -353,12 +354,12 @@ public class ConnectManager {
     private synchronized void attemptNextConnectCandidate() {
         if (connectCandidateHosts == null || connectCandidateIndex >= connectCandidateHosts.length) {
             connectCandidateHosts = null;
+            connectCandidateIndex = 0;
             connectPendingDeviceId = null;
             connectPendingName = null;
             discoveryConnecting = false;
-            main.post(() -> {
-                for (Listener l : listeners) l.onError("connect: no reachable host");
-            });
+            // All candidates failed - fall back to reconnect timer
+            scheduleReconnect();
             return;
         }
         String host = connectCandidateHosts[connectCandidateIndex++];
@@ -715,6 +716,16 @@ public class ConnectManager {
     private void scheduleReconnect() {
         if (!isEnabled()) return;
         if (!hasLastDevice()) return;
+        if (reconnectAttempt >= MAX_RECONNECT_ATTEMPTS) {
+            // Max attempts reached - stop reconnecting, require manual reconnect
+            reconnecting = false;
+            reconnectNextRetryMillis = 0L;
+            stopReconnectCountdown();
+            main.post(() -> {
+                for (Listener l : listeners) l.onError("connect: max attempts reached, please reconnect manually");
+            });
+            return;
+        }
         reconnecting = true;
         reconnectAttempt++;
         long delay = Math.min(RECONNECT_BASE_MS * (1L << reconnectAttempt), RECONNECT_MAX_MS);
