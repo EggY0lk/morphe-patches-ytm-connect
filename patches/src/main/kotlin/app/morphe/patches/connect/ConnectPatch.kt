@@ -3,7 +3,6 @@ package app.morphe.patches.connect
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
-import app.morphe.patches.connect.fingerprints.EzGFingerprint
 import app.morphe.patches.connect.fingerprints.MusicActivityOnCreateFingerprint
 import app.morphe.patches.connect.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 
@@ -108,9 +107,17 @@ private val connectResources = patch {
     }
 }
 
-/** Patch ez.g(Context, String) to register its instance with ConnectActivity for true MediaSession sync.
- * Hooking ez.g() instead of ez.<init>() because `this` is fully initialized in non-constructor methods,
- * avoiding the Dalvik verifier error. */
+/** Fingerprint for YouTube Music's ez.g(Context, String): MediaSession — creates YT Music's MediaSession.
+ * Hooked to register ez instance with ConnectActivity for true sync.
+ * Using ez.g() instead of ez.<init>() because `this` is fully initialized in non-constructor methods,
+ * avoiding the Dalvik verifier error: "register v1 has type Uninitialized This Reference: ez but expected Reference java.lang.Object". */
+val EzGFingerprint = app.morphe.patcher.Fingerprint(
+    name = "g",
+    returnType = "Landroid/media/session/MediaSession;",
+    parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;"),
+)
+
+/** Patch ez.g() to register its instance with ConnectActivity for true MediaSession sync. */
 val ezTokenPatch = patch {
     dependsOn(connectResources)
     execute {
