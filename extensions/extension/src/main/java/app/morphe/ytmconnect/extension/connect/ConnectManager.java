@@ -53,7 +53,7 @@ public class ConnectManager {
     private static final long RECONNECT_BASE_MS = 1_000;
     private static final long RECONNECT_MAX_MS = 30_000;
     private static final int RECONNECT_JITTER_MS = 1_000;
-    private static final int MAX_RECONNECT_ATTEMPTS = 10;
+    private static final int MAX_RECONNECT_ATTEMPTS = 3;
 
     private final Context context;
     private final SharedPreferences prefs;
