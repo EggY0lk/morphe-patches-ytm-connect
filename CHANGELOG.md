@@ -1,3 +1,9 @@
+## [1.2.12](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.11...v1.2.12) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* **connect:** fix reconnect loop - scheduleReconnect() now updates delay instead of returning early when reconnecting; attemptReconnect() no longer double-schedules itself ([b4eb707](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/b4eb707c1dde5a41915ed2c6a7cfcea253504ae8))
+
 ## [1.2.11](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.10...v1.2.11) (2026-12-21)
 
 ### 🐛 Bug Fixes
