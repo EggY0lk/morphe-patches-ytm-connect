@@ -715,10 +715,14 @@ public class ConnectManager {
     private void scheduleReconnect() {
         if (!isEnabled()) return;
         if (!hasLastDevice()) return;
-        if (reconnecting) return;
         reconnecting = true;
-        reconnectAttempt = 0;
-        attemptReconnect();
+        reconnectAttempt++;
+        long delay = Math.min(RECONNECT_BASE_MS * (1L << reconnectAttempt), RECONNECT_MAX_MS);
+        delay += new Random().nextInt(RECONNECT_JITTER_MS + 1);
+        reconnectNextRetryMillis = System.currentTimeMillis() + delay;
+        main.removeCallbacks(reconnectCountdown);
+        main.postDelayed(() -> attemptReconnect(), delay);
+        startReconnectCountdown();
     }
 
     private void attemptReconnect() {
@@ -728,13 +732,7 @@ public class ConnectManager {
         LastDevice ld = getLastDevice();
         if (ld == null) { reconnecting = false; reconnectNextRetryMillis = 0L; stopReconnectCountdown(); return; }
         connect(ld.deviceId, ld.host, ld.port);
-        reconnecting = true;
-        long delay = Math.min(RECONNECT_BASE_MS * (1L << reconnectAttempt), RECONNECT_MAX_MS);
-        delay += new Random().nextInt(RECONNECT_JITTER_MS + 1);
-        reconnectAttempt++;
-        reconnectNextRetryMillis = System.currentTimeMillis() + delay;
-        main.postDelayed(() -> attemptReconnect(), delay);
-        startReconnectCountdown();
+        // scheduleReconnect() handles scheduling the next attempt on failure
     }
 
     private void stopReconnect() {
