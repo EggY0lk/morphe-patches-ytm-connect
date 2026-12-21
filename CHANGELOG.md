@@ -1,3 +1,13 @@
+## [1.2.11](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.10...v1.2.11) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* **build:** add missing addInstructions import to ConnectPatch.kt ([e63cc52](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/e63cc52a451fb869f33bfe7209e45881cdf04e3e))
+* **build:** delete EzFingerprints.kt (duplicate MusicActivityOnCreateFingerprint with Fingerprints.kt) ([7823e78](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/7823e7834931691694988bda0bfa4226607d7554))
+* **build:** remove getActiveSessions() RemoteSessionInfo block; keep only addOnActiveSessionsChangedListener() ([7644d5b](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/7644d5b0c44cdae249dbf0eb08170027e9aea953))
+* **build:** remove unused EzFingerprints.kt (no longer needed without ez hook) ([b271879](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/b27187985c37f56d222caa800e3812f50a5e951b))
+* **sync:** remove all ez hooks (crash on device); use MediaSessionManager.getActiveSessions() only — pure public API, no YT Music internals ([47b38ec](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/47b38ecdf528310403a52dcc330ff3f450d648e4))
+
 ## [1.2.10](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.9...v1.2.10) (2026-12-20)
 
 ### 🐛 Bug Fixes
