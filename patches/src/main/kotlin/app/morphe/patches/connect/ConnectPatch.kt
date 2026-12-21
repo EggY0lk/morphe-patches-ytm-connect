@@ -3,6 +3,7 @@ package app.morphe.patches.connect
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patches.connect.fingerprints.EzGFingerprint
 import app.morphe.patches.connect.fingerprints.MusicActivityOnCreateFingerprint
 import app.morphe.patches.connect.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 
@@ -107,6 +108,21 @@ private val connectResources = patch {
     }
 }
 
+/** Patch ez.g(Context, String) to register its instance with ConnectActivity for true MediaSession sync.
+ * Hooking ez.g() instead of ez.<init>() because `this` is fully initialized in non-constructor methods,
+ * avoiding the Dalvik verifier error. */
+val ezTokenPatch = patch {
+    dependsOn(connectResources)
+    execute {
+        EzGFingerprint.method.addInstructions(
+            0,
+            """
+            invoke-static {p0}, Lapp/morphe/ytmconnect/extension/connect/ConnectActivity;->registerEzInstance(Ljava/lang/Object;)V
+            """.trimIndent()
+        )
+    }
+}
+
 /** YouTube Music Connect: discover Pear Desktop players on the LAN and remote-control playback. */
 val youTubeMusicConnectPatch = patch(
     name = "YouTube Music Connect",
@@ -117,6 +133,7 @@ val youTubeMusicConnectPatch = patch(
 
     dependsOn(
         connectResources,
+        ezTokenPatch,
     )
 
     extendWith("extensions/extension.mpe")
