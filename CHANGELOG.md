@@ -1,3 +1,9 @@
+## [1.2.14](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.13...v1.2.14) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* **connect:** reduce max reconnect attempts from 10 to 3 ([fc4043f](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/fc4043fd18ff5fa88c764fce8c067476f79a487d))
+
 ## [1.2.13](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.12...v1.2.13) (2026-12-21)
 
 ### 🐛 Bug Fixes
