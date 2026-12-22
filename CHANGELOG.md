@@ -1,3 +1,9 @@
+## [1.2.16](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.15...v1.2.16) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* apply Claude-fixed ytm-connect changes ([f1c6ff9](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/f1c6ff95f4cbd8a5396c9b26f1323e5e931c49c3))
+
 ## [1.2.15](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.14...v1.2.15) (2026-12-22)
 
 ### 🐛 Bug Fixes
