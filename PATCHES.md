@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.14** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.20** (`main`) · **1 patch** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -8,6 +8,6 @@
 
 | Patch | Details |
 |---|---|
-| **YouTube Music Connect** | Discover Pear Desktop players on the LAN and remote-control playback, queue and volume. Requires the YouTube Music Connect host plugin on the desktop. by EggY0lk |
+| **YouTube Music Connect** | Discover Pear Desktop players on the LAN and remote-control playback, queue and volume. Requires the API Server plugin in Pear Desktop. by EggY0lk |
 
 ---

@@ -1,13 +1,13 @@
 {
-  "created_at": "2026-12-21T06:50:39",
-  "description": "## [1.2.14](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.13...v1.2.14) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* **connect:** reduce max reconnect attempts from 10 to 3 ([fc4043f](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/fc4043fd18ff5fa88c764fce8c067476f79a487d))",
-  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.2.14/patches-1.2.14.mpp",
+  "created_at": "2026-12-22T03:24:22",
+  "description": "## [1.2.20](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.19...v1.2.20) (2026-12-22)\n\n### 🐛 Bug Fixes\n\n* apply ytm-connect fixed zip changes ([677141e](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/677141e5845a14b65d279aff402361c49d335e16))",
+  "download_url": "https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/download/v1.2.20/patches-1.2.20.mpp",
   "signature_download_url": "",
-  "version": "1.2.14",
+  "version": "1.2.20",
   "patches": [
     {
       "name": "YouTube Music Connect",
-      "description": "Discover Pear Desktop players on the LAN and remote-control playback, queue and volume. Requires the YouTube Music Connect host plugin on the desktop. by EggY0lk",
+      "description": "Discover Pear Desktop players on the LAN and remote-control playback, queue and volume. Requires the API Server plugin in Pear Desktop. by EggY0lk",
       "default": true,
       "category": null,
       "compatiblePackages": [

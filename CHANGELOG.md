@@ -1,3 +1,9 @@
+## [1.2.20](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.19...v1.2.20) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* apply ytm-connect fixed zip changes ([677141e](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/677141e5845a14b65d279aff402361c49d335e16))
+
 ## [1.2.14](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.13...v1.2.14) (2026-12-21)
 
 ### 🐛 Bug Fixes
