@@ -1,3 +1,15 @@
+## [1.2.15](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.14...v1.2.15) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* apply Claude-fixed ytm-connect changes ([771735b](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/771735b99b5d9a53347ef0bf4283cfd32626270f))
+* apply Claude-fixed ytm-connect changes ([c6e1ea9](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/c6e1ea975598356e7d80f2478c923094850b01ab))
+* **build:** call addInstructions directly on EzGFingerprint instead of .method ([69ba5fe](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/69ba5fe57fdfe57abcba382532f82b538bb0b7f4))
+* **build:** consolidate EzGFingerprint into Fingerprints.kt, delete duplicate EzFingerprints.kt ([ed1c70e](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/ed1c70ecf02c3d9937236f17a9bad8d3e37a5669))
+* **build:** create Fingerprint inline in ConnectPatch.kt to avoid import resolution issues ([e96bf10](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/e96bf107837f7a1bf7210fc1da52984c59577e3d))
+* **build:** define EzGFingerprint inline in ConnectPatch.kt to avoid import resolution issues ([8981a17](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/8981a17503cb337f5652bb24b42c245490b942bc))
+* **sync:** hook ez.g(Context,String) instead of ez.<init>() — this is initialized in non-constructor, passes VerifyError; reads ez.b (MediaSessionCompat.Token) by type via reflection ([d9dacf7](https://github.com/EggY0lk/morphe-patches-ytm-connect/commit/d9dacf7b10d7ccd61bbaffcd02c624de1d67a31d))
+
 ## [1.2.14](https://github.com/EggY0lk/morphe-patches-ytm-connect/compare/v1.2.13...v1.2.14) (2026-12-21)
 
 ### 🐛 Bug Fixes
