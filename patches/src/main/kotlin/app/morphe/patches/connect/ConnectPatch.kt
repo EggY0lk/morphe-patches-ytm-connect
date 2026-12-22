@@ -107,30 +107,21 @@ private val connectResources = patch {
     }
 }
 
-/** Fingerprint for YouTube Music's ez.g(Context, String): MediaSession — creates YT Music's MediaSession.
- * Hooked to register ez instance with ConnectActivity for true sync.
- * Using ez.g() instead of ez.<init>() because `this` is fully initialized in non-constructor methods,
- * avoiding the Dalvik verifier error: "register v1 has type Uninitialized This Reference: ez but expected Reference java.lang.Object". */
-val EzGFingerprint = app.morphe.patcher.Fingerprint(
-    name = "g",
-    returnType = "Landroid/media/session/MediaSession;",
-    parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;"),
-)
-
-/** Patch ez.g() to register its instance with ConnectActivity for true MediaSession sync. */
+/** Hook both MediaSession factories (class names are specific to YT Music 9.35.54). */
 val ezTokenPatch = patch {
     dependsOn(connectResources)
     execute {
-        app.morphe.patcher.Fingerprint(
-            name = "g",
-            returnType = "Landroid/media/session/MediaSession;",
-            parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;"),
-        ).method.addInstructions(
-            0,
-            """
-            invoke-static {p0}, Lapp/morphe/ytmconnect/extension/connect/ConnectActivity;->registerEzInstance(Ljava/lang/Object;)V
-            """.trimIndent()
-        )
+        listOf("Lez;", "Lfc;").forEach { type ->
+            app.morphe.patcher.Fingerprint(
+                definingClass = type,
+                name = "g",
+                returnType = "Landroid/media/session/MediaSession;",
+                parameters = listOf("Landroid/content/Context;", "Ljava/lang/String;"),
+            ).method.addInstructions(
+                0,
+                "invoke-static/range {p0 .. p0}, Lapp/morphe/ytmconnect/extension/connect/ConnectActivity;->registerEzInstance(Ljava/lang/Object;)V",
+            )
+        }
     }
 }
 

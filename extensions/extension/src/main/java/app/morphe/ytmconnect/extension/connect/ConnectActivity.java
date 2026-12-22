@@ -179,6 +179,15 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         manager = ConnectManagerHolder.get(getApplication());
         manager.addListener(this);
 
+        Button toPhone = new Button(this);
+        toPhone.setText("Play on this phone");
+        toPhone.setOnClickListener(v -> playOnPhone());
+        root.addView(toPhone);
+        Button toPc = new Button(this);
+        toPc.setText("Play on PC");
+        toPc.setOnClickListener(v -> playOnPc());
+        root.addView(toPc);
+
         connectEnabled.setChecked(manager.isEnabled());
         // Attach after setChecked() so the initial state does not trigger connect/service starts.
         connectEnabled.setOnCheckedChangeListener((buttonView, isChecked) -> {
@@ -456,19 +465,33 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
     @Override
     public void onVideoChanged(ConnectManager.PlayerState.Song song) {
-        if (song != null && song.videoId != null && !song.videoId.equals(lastSyncedVideoId)) {
-            lastSyncedVideoId = song.videoId;
-            // Load the same video on the phone's YouTube Music (true sync, no web link).
-            if (mediaController != null) {
-                mediaController.getTransportControls().playFromMediaId(song.videoId, null);
-            } else {
-                // MediaController not ready yet, try to connect and retry
-                connectToYtMusicSession();
-                pendingSyncedVideoId = song.videoId;
-                main.removeCallbacks(syncRetry);
-                main.postDelayed(syncRetry, 1000);
-            }
-        }
+    }
+
+    private void playOnPhone() {
+        ConnectManager.PlayerState st = manager.lastState();
+        if (st == null || st.song == null || st.song.videoId == null) return;
+        manager.sendPause();
+        android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                android.net.Uri.parse("https://music.youtube.com/watch?v=" + st.song.videoId
+                        + "&t=" + st.position));
+        i.setPackage(getPackageName());
+        startActivity(i);
+        finish();
+    }
+
+    private void playOnPc() {
+        if (manager.connectedHost() == null) return;
+        connectToYtMusicSession();
+        if (mediaController == null) return;
+        android.media.MediaMetadata md = mediaController.getMetadata();
+        PlaybackState ps = mediaController.getPlaybackState();
+        if (md == null || ps == null) return;
+        String title = md.getString(android.media.MediaMetadata.METADATA_KEY_TITLE);
+        if (title == null) return;
+        String artist = md.getString(android.media.MediaMetadata.METADATA_KEY_ARTIST);
+        mediaController.getTransportControls().pause();
+        manager.sendTransfer(artist == null ? title : title + " " + artist,
+                (int) (ps.getPosition() / 1000));
     }
 
     /** Holds a single ConnectManager instance bound to the application context. */
@@ -522,22 +545,18 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     private void connectToYtMusicSession() {
         try {
             if (ezInstance == null) return;
-            // Use runtime class (not hardcoded name) to survive R8 obfuscation
-            Class<?> ezClass = ezInstance.getClass();
-            // Find field by type (MediaSessionCompat.Token), not by name — survives obfuscation
-            Object tokenObj = null;
-            for (java.lang.reflect.Field f : ezClass.getDeclaredFields()) {
-                String typeName = f.getType().getName();
-                if (typeName != null && typeName.contains("MediaSessionCompat$Token")) {
-                    f.setAccessible(true);
-                    tokenObj = f.get(ezInstance);
-                    break;
+            MediaSession session = null;
+            for (Class<?> c = ezInstance.getClass(); c != null && session == null; c = c.getSuperclass()) {
+                for (java.lang.reflect.Field f : c.getDeclaredFields()) {
+                    if (f.getType() == MediaSession.class) {
+                        f.setAccessible(true);
+                        session = (MediaSession) f.get(ezInstance);
+                        break;
+                    }
                 }
             }
-            if (tokenObj == null) return;
-
-            MediaSession.Token token = (MediaSession.Token) tokenObj;
-            mediaController = new MediaController(this, token);
+            if (session == null) return;
+            mediaController = new MediaController(this, session.getSessionToken());
             mediaController.registerCallback(callback, main);
             PlaybackState ps = mediaController.getPlaybackState();
             if (ps != null) {

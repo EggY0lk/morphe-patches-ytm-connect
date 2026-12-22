@@ -414,16 +414,16 @@ public class ConnectManager {
         JSONObject songJson = parseJsonLenient(songBody);
         if (songJson != null) {
             song = parseSong(songJson);
-            isPlaying = songJson.optBoolean("isPlaying", false);
-            position = songJson.optInt("position", 0);
+            isPlaying = !songJson.optBoolean("isPaused", true);
+            position = songJson.optInt("elapsedSeconds", 0);
         }
         int volume = 100;
         boolean muted = false;
         String volBody = httpGet(base + "/volume");
         JSONObject volJson = parseJsonLenient(volBody);
         if (volJson != null) {
-            volume = volJson.optInt("volume", 100);
-            muted = volJson.optBoolean("muted", false);
+            volume = (int) Math.round(volJson.optDouble("state", 100));
+            muted = volJson.optBoolean("isMuted", false);
         } else {
             try { volume = Integer.parseInt(volBody.trim()); } catch (NumberFormatException ignored) {}
         }
@@ -439,7 +439,7 @@ public class ConnectManager {
         String shufBody = httpGet(base + "/shuffle");
         JSONObject shufJson = parseJsonLenient(shufBody);
         if (shufJson != null) {
-            shuffle = shufJson.optBoolean("enabled", false);
+            shuffle = shufJson.optBoolean("state", false);
         } else {
             shuffle = Boolean.parseBoolean(shufBody.trim());
         }
@@ -514,6 +514,30 @@ public class ConnectManager {
         if (a == null && b == null) return true;
         if (a == null || b == null) return false;
         return a.equals(b);
+    }
+
+    public PlayerState lastState() { return lastState; }
+
+    /** Plays the phone's current track on the PC. The phone has no videoId, so search by name. */
+    public void sendTransfer(String query, int seconds) {
+        new Thread(() -> {
+            try {
+                String base = String.format("http://%s:%d/api/v1", connectedHost, connectedPort);
+                String found = httpRequest("POST", base + "/search", arg("query", query));
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("\"videoId\"\\s*:\\s*\"([\\w-]{11})\"").matcher(found);
+                if (!m.find()) return;
+                httpRequest("POST", base + "/queue",
+                        arg("videoId", m.group(1)).put("insertPosition", "INSERT_AFTER_CURRENT_VIDEO"));
+                Thread.sleep(1500);
+                httpRequest("POST", base + "/next", null);
+                Thread.sleep(2000);
+                httpRequest("POST", base + "/seek-to", arg("seconds", seconds));
+                httpRequest("POST", base + "/play", null);
+            } catch (Exception e) {
+                Log.e(TAG, "transfer failed", e);
+            }
+        }, "ConnectTransfer").start();
     }
 
     public void sendPlay() { postCommand("play", null); }
@@ -677,10 +701,8 @@ public class ConnectManager {
     private String authenticate(String clientId) throws Exception {
         String base = String.format("http://%s:%d", connectedHost, connectedPort);
         String body = httpRequest("POST", base + "/auth/" + clientId, null);
-        String token = body.trim();
-        if (token.startsWith("\"") && token.endsWith("\"") && token.length() >= 2) {
-            token = token.substring(1, token.length() - 1);
-        }
+        JSONObject auth = parseJsonLenient(body);
+        String token = auth != null ? auth.optString("accessToken", "") : "";
         if (token.isEmpty()) {
             throw new IOException("empty auth token");
         }
@@ -708,8 +730,8 @@ public class ConnectManager {
         s.videoId = p.optString("videoId", null);
         s.title = p.optString("title", null);
         s.artist = p.optString("artist", null);
-        s.thumbnail = p.optString("thumbnail", null);
-        s.duration = p.optInt("duration", -1) < 0 ? null : p.optInt("duration");
+        s.thumbnail = p.optString("imageSrc", null);
+        s.duration = p.optInt("songDuration", -1) < 0 ? null : p.optInt("songDuration");
         return s;
     }
 
@@ -805,7 +827,7 @@ public class ConnectManager {
                         if (o.optInt("version", 0) != 1) continue;
                         String deviceId = o.optString("deviceId");
                         String name = o.optString("name", "Pear Desktop");
-                        int port = o.optInt("port", DEFAULT_PORT);
+                        int port = DEFAULT_PORT; // announced port is the WebSocket one
                         String packetSource = p.getAddress().getHostAddress();
                         JSONArray hostsArray = o.optJSONArray("hosts");
                         String announcedHost = o.optString("host", null);
