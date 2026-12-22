@@ -119,7 +119,14 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
         devicesList = new ListView(this);
         devicesList.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, deviceNames);
+        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, deviceNames) {
+            @Override
+            public View getView(int position, View convert, ViewGroup parent) {
+                TextView row = (TextView) super.getView(position, convert, parent);
+                row.setTextColor(0xFFFFFFFF);
+                return row;
+            }
+        };
         devicesList.setAdapter(adapter);
         devicesList.setOnItemClickListener((parent, view, position, id) -> select(position));
         root.addView(devicesList);
@@ -176,6 +183,22 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         manualRow.addView(connectManually);
         root.addView(manualRow);
 
+        // ---- Styling ----
+        root.setPadding(dp(20), dp(20), dp(20), dp(20));
+        scroll.setBackgroundColor(0xFF181818);
+        titleView.setPadding(0, 0, 0, dp(8));
+        devicesList.getLayoutParams().height = dp(144);
+        devicesList.setOnTouchListener((v, e) -> {
+            v.getParent().requestDisallowInterceptTouchEvent(true);
+            return false;
+        });
+        manualRow.setVisibility(View.GONE);
+        Button advanced = new Button(this);
+        advanced.setText("Manual connection");
+        advanced.setOnClickListener(v -> manualRow.setVisibility(
+                manualRow.getVisibility() == View.GONE ? View.VISIBLE : View.GONE));
+        root.addView(advanced, root.indexOfChild(manualRow));
+
         manager = ConnectManagerHolder.get(getApplication());
         manager.addListener(this);
 
@@ -209,6 +232,8 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
                 }
             }
         });
+
+        style(root);
 
         connectHost.setText(manager.getSavedHost() != null ? manager.getSavedHost() : "");
         connectPort.setText(String.valueOf(manager.getSavedPort()));
@@ -326,6 +351,35 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
                 deviceIds.get(position),
                 deviceHosts.get(position),
                 devicePorts.get(position));
+    }
+
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density);
+    }
+
+    /** White text everywhere, rounded buttons with even spacing. */
+    private void style(View view) {
+        if (view instanceof Button && !(view instanceof CheckBox)) {
+            Button b = (Button) view;
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setColor(0xFF303030);
+            bg.setCornerRadius(dp(24));
+            b.setBackground(bg);
+            b.setAllCaps(false);
+            b.setMinWidth(0);
+            b.setMinimumWidth(0);
+            b.setPadding(dp(14), 0, dp(14), 0);
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) b.getLayoutParams();
+            lp.setMargins(dp(3), dp(4), dp(3), dp(4));
+        }
+        if (view instanceof TextView) {
+            ((TextView) view).setTextColor(0xFFFFFFFF);
+            ((TextView) view).setHintTextColor(0xFF9E9E9E);
+        }
+        if (view instanceof ViewGroup && !(view instanceof ListView)) {
+            ViewGroup group = (ViewGroup) view;
+            for (int n = 0; n < group.getChildCount(); n++) style(group.getChildAt(n));
+        }
     }
 
     private void refreshUI() {

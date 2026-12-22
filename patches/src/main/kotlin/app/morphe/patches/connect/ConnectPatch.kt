@@ -8,7 +8,6 @@ import app.morphe.patches.connect.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 
 private const val CONNECT_ACTIVITY = "app.morphe.ytmconnect.extension.connect.ConnectActivity"
 private const val CONNECT_FOREGROUND_SERVICE = "app.morphe.ytmconnect.extension.connect.ConnectForegroundService"
-private const val CONNECT_FLOATING_BUTTON_SERVICE = "app.morphe.ytmconnect.extension.connect.ConnectFloatingButtonService"
 
 private val CONNECT_STRINGS = mapOf(
     "morphe_music_connect_disconnected" to "Disconnected",
@@ -44,8 +43,6 @@ private val connectResources = patch {
                 "android.permission.POST_NOTIFICATIONS",
                 "android.permission.ACCESS_NETWORK_STATE",
                 "android.permission.WAKE_LOCK",
-                "android.permission.SYSTEM_ALERT_WINDOW",
-                "android.permission.SYSTEM_OVERLAY_WINDOW",
                 "android.permission.MEDIA_CONTENT_CONTROL"
             )
             val existing = manifest.elements("uses-permission")
@@ -83,13 +80,6 @@ private val connectResources = patch {
                     setAttribute("android:name", CONNECT_FOREGROUND_SERVICE)
                     setAttribute("android:exported", "false")
                     setAttribute("android:foregroundServiceType", "specialUse")
-                }
-            }
-
-            if (!existingServices.containsKey(CONNECT_FLOATING_BUTTON_SERVICE)) {
-                application.appendChild("service") {
-                    setAttribute("android:name", CONNECT_FLOATING_BUTTON_SERVICE)
-                    setAttribute("android:exported", "false")
                 }
             }
         }
