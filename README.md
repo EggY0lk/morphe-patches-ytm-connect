@@ -1,5 +1,8 @@
 # 👋🧩 YouTube Music Connect
 
+[![GitHub release](https://img.shields.io/github/release/EggY0lk/morphe-patches-ytm-connect.svg?style=for-the-badge&color=1a1b26)](https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/)
+[![GitHub license](https://img.shields.io/github/license/EggY0lk/morphe-patches-ytm-connect.svg?style=for-the-badge&color=1a1b26)](https://github.com/EggY0lk/morphe-patches-ytm-connect/blob/main/LICENSE)
+
 Patches for YouTube Music to enable Spotify Connect-style remote playback control via Pear Desktop on your LAN.
 
 ## ❓ About
@@ -36,3 +39,7 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 ## 📜 License
 
 YouTube Music Connect patches are licensed under the [GNU General Public License v3.0](LICENSE).
+
+## 🤖 AI Credit
+
+This project was developed with AI assistance.
