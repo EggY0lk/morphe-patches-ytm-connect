@@ -140,7 +140,7 @@ public class ConnectManager {
     }
 
     public boolean isEnabled() {
-        return prefs.getBoolean(KEY_ENABLED, true);
+        return true;
     }
 
     public synchronized String getClientId() {

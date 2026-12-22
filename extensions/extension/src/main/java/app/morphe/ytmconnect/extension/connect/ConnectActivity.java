@@ -54,7 +54,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     private SeekBar volumeBar;
     private TextView volumeView;
 
-    private CheckBox connectEnabled;
     private EditText connectHost, connectPort;
     private Button connectManually;
 
@@ -123,6 +122,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
             @Override
             public View getView(int position, View convert, ViewGroup parent) {
                 TextView row = (TextView) super.getView(position, convert, parent);
+                row.setText(deviceNames.get(position) + "\n" + deviceHosts.get(position));
                 row.setTextColor(0xFFFFFFFF);
                 return row;
             }
@@ -166,10 +166,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         volRow.addView(volumeView);
         root.addView(volRow);
 
-        connectEnabled = new CheckBox(this);
-        connectEnabled.setText("Enable YouTube Music Connect");
-        root.addView(connectEnabled);
-
         connectHost = new EditText(this);
         connectHost.setHint("Host");
         connectPort = new EditText(this);
@@ -210,28 +206,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         toPc.setText("Play on PC");
         toPc.setOnClickListener(v -> playOnPc());
         root.addView(toPc);
-
-        connectEnabled.setChecked(manager.isEnabled());
-        // Attach after setChecked() so the initial state does not trigger connect/service starts.
-        connectEnabled.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            manager.setEnabled(isChecked);
-            if (isChecked) {
-                if (manager.hasLastDevice()) {
-                    try {
-                        ConnectForegroundService.start(this);
-                    } catch (Exception e) {
-                        // Android 12+: starting a foreground service may be restricted here.
-                    }
-                    manager.connectLastDevice();
-                }
-            } else {
-                try {
-                    ConnectForegroundService.stop(this);
-                } catch (Exception e) {
-                    // ignore: service may not be running
-                }
-            }
-        });
 
         style(root);
 
@@ -292,8 +266,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
             @Override
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 volumeView.setText(String.valueOf(progress));
-                if (fromUser) manager.sendVolume(progress);
-            }
+                            }
 
             @Override
             public void onStartTrackingTouch(SeekBar bar) {
@@ -301,6 +274,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
             @Override
             public void onStopTrackingTouch(SeekBar bar) {
+                manager.sendVolume(bar.getProgress());
             }
         });
 
@@ -359,7 +333,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
     /** White text everywhere, rounded buttons with even spacing. */
     private void style(View view) {
-        if (view instanceof Button && !(view instanceof CheckBox)) {
+        if (view instanceof Button) {
             Button b = (Button) view;
             android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
             bg.setColor(0xFF303030);
@@ -490,7 +464,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
             }
             nowPlayingView.setText(sb);
             statusView.setText(state.isPlaying ? "Playing" : "Paused");
-            volumeBar.setProgress(state.volume);
+            if (!volumeBar.isPressed()) volumeBar.setProgress(state.volume);
             volumeView.setText(String.valueOf(state.volume));
             playButton.setText(state.isPlaying ? "Pause" : "Play");
             refreshUI();
@@ -504,7 +478,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
     @Override
     public void onVolumeChanged(int volume, boolean muted) {
-        volumeBar.setProgress(volume);
+        if (!volumeBar.isPressed()) volumeBar.setProgress(volume);
         volumeView.setText(String.valueOf(volume));
         muteButton.setText(muted ? "Unmute" : "Mute");
     }
