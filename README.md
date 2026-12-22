@@ -27,7 +27,7 @@ YouTube Music Connect works alongside Pear Desktop to give you Spotify Connect-s
 4. **Open YouTube Music** — the patch adds a floating connect button overlay on top of YouTube Music, and Pear Desktop players on your LAN are discovered automatically.
 5. **Control playback** — play/pause, skip, manage the queue and adjust volume from the overlay or Pear Desktop. YouTube Music stays in-app on your phone.
 
-> **Note:** Opening links in-app is not sync. Sync means LAN-based playback, queue and volume control through Pear Desktop's HTTP API — the Connect plugin, overlay permission and enable toggle are not required.
+> **Note:** Opening links in-app is not sync. Sync means LAN-based playback, queue and volume control through Pear Desktop's HTTP API — overlay permission and enable toggle are not required.
 
 ## 🩹 Patches list
 
