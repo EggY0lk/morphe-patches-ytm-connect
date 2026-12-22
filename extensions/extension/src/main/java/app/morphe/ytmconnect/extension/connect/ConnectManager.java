@@ -827,7 +827,7 @@ public class ConnectManager {
                         if (o.optInt("version", 0) != 1) continue;
                         String deviceId = o.optString("deviceId");
                         String name = o.optString("name", "Pear Desktop");
-                        int port = DEFAULT_PORT; // announced port is the WebSocket one
+                        int port = o.optInt("port", DEFAULT_PORT);
                         String packetSource = p.getAddress().getHostAddress();
                         JSONArray hostsArray = o.optJSONArray("hosts");
                         String announcedHost = o.optString("host", null);
