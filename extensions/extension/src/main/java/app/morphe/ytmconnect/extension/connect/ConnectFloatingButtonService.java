@@ -34,7 +34,7 @@ public final class ConnectFloatingButtonService {
 
         TextView button = new TextView(activity);
         button.setTag(TAG);
-        button.setText("\\u21C6");
+        button.setText("\u21C6");
         button.setTextSize(24);
         button.setTextColor(0xFFFFFFFF);
         button.setGravity(Gravity.CENTER);
