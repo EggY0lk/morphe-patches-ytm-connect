@@ -41,7 +41,6 @@ public class ConnectManager {
     private static final long POLL_INTERVAL_PAUSED_MS = 5_000;
 
     private static final String PREFS_NAME = "app.morphe.ytmconnect.prefs";
-    private static final String KEY_ENABLED = "connect_enabled";
     private static final String KEY_HOST = "connect_host";
     private static final String KEY_PORT = "connect_port";
     private static final String KEY_CLIENT_ID = "client_id";
@@ -71,7 +70,6 @@ public class ConnectManager {
     private volatile boolean pollerRunning = false;
     private Thread pollerThread;
     private volatile PlayerState lastState;
-    private volatile String currentRepeatMode = "NONE";
 
     private volatile boolean reconnecting = false;
     private int reconnectAttempt = 0;
@@ -139,10 +137,6 @@ public class ConnectManager {
         this.prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
     }
 
-    public boolean isEnabled() {
-        return true;
-    }
-
     public synchronized String getClientId() {
         String cid = prefs.getString(KEY_CLIENT_ID, null);
         if (cid == null) {
@@ -186,6 +180,7 @@ public class ConnectManager {
     public synchronized void connectLastDevice() {
         LastDevice ld = getLastDevice();
         if (ld == null) return;
+        if (bearerToken != null && ld.host.equals(connectedHost)) return;
         connect(ld.deviceId, ld.host, ld.port);
     }
 
@@ -199,11 +194,6 @@ public class ConnectManager {
 
     public synchronized void setHostPort(String host, int port) {
         prefs.edit().putString(KEY_HOST, host).putInt(KEY_PORT, port).apply();
-    }
-
-    public synchronized void setEnabled(boolean enabled) {
-        prefs.edit().putBoolean(KEY_ENABLED, enabled).apply();
-        if (enabled) startDiscovery(); else stopDiscovery();
     }
 
     public void addListener(Listener l) { listeners.add(l); }
@@ -451,21 +441,9 @@ public class ConnectManager {
         state.muted = muted;
         state.repeat = repeat;
         state.shuffle = shuffle;
-        currentRepeatMode = repeat;
         dispatchStateChanges(state);
         lastState = state;
         return state;
-    }
-
-    public void sendSnapshot() {
-        new Thread(() -> {
-            try {
-                pollStateAndDispatch();
-            } catch (Exception e) {
-                Log.e(TAG, "sendSnapshot failed", e);
-                handleTransportFailure(e);
-            }
-        }, "ConnectSnapshot").start();
     }
 
     private void dispatchStateChanges(PlayerState now) {
@@ -516,6 +494,18 @@ public class ConnectManager {
         return a.equals(b);
     }
 
+    /** Pauses the PC, then runs the next step, so switching apps cannot race the request. */
+    public void pauseThen(Runnable next) {
+        new Thread(() -> {
+            try {
+                httpRequest("POST", String.format("http://%s:%d/api/v1/pause", connectedHost, connectedPort), null);
+            } catch (Exception e) {
+                Log.e(TAG, "pause before transfer failed", e);
+            }
+            main.post(next);
+        }, "ConnectPause").start();
+    }
+
     public PlayerState lastState() { return lastState; }
 
     /** Plays the phone's current track on the PC. The phone has no videoId, so search by name. */
@@ -540,54 +530,11 @@ public class ConnectManager {
         }, "ConnectTransfer").start();
     }
 
-    public void sendPlay() { postCommand("play", null); }
-    public void sendPause() { postCommand("pause", null); }
     public void sendTogglePlay() { postCommand("toggle-play", null); }
     public void sendNext() { postCommand("next", null); }
     public void sendPrevious() { postCommand("previous", null); }
     public void sendMuteUnmute() { postCommand("toggle-mute", null); }
-    public void sendSeek(int seconds) { postCommand("seek-to", arg("seconds", seconds)); }
     public void sendVolume(int volume) { postCommand("volume", arg("volume", volume)); }
-    public void sendLike() { postCommand("like", null); }
-    public void sendDislike() { postCommand("dislike", null); }
-    public void sendAddToQueue(String videoId) {
-        try {
-            postCommand("queue", arg("videoId", videoId).put("insertPosition", "INSERT_AT_END"));
-        } catch (org.json.JSONException ignored) {}
-    }
-    public void sendRemoveFromQueue(int index) { deleteCommand("queue/" + index); }
-    public void sendMoveInQueue(int from, int to) {
-        patchCommand("queue/" + from, arg("toIndex", to));
-    }
-    public void sendSetQueueIndex(int index) { patchCommand("queue", arg("index", index)); }
-    public void sendClearQueue() { deleteCommand("queue"); }
-    public void sendSearch(String query) { postCommand("search", arg("query", query)); }
-
-    public void sendRepeat(String mode) {
-        if (mode == null) return;
-        new Thread(() -> {
-            try {
-                String[] order = {"NONE", "ALL", "ONE"};
-                int curIdx = -1, targetIdx = -1;
-                for (int i = 0; i < 3; i++) {
-                    if (order[i].equals(currentRepeatMode)) curIdx = i;
-                    if (order[i].equals(mode)) targetIdx = i;
-                }
-                if (targetIdx < 0) return;
-                if (curIdx < 0) curIdx = 0;
-                int iterations = (targetIdx - curIdx + 3) % 3;
-                if (iterations == 0) return;
-                postCommand("switch-repeat", arg("iteration", iterations));
-            } catch (Exception e) {
-                Log.e(TAG, "sendRepeat failed", e);
-                handleTransportFailure(e);
-            }
-        }, "ConnectRepeat").start();
-    }
-
-    public void sendShuffle(boolean enabled) {
-        postCommand("shuffle", arg("enabled", enabled));
-    }
 
     private void checkStillConnecting(String host) throws IOException {
         synchronized (ConnectManager.this) {
@@ -617,30 +564,6 @@ public class ConnectManager {
                 httpRequest("POST", base + "/" + endpoint, body);
             } catch (Exception ex) {
                 Log.e(TAG, "POST " + endpoint + " failed", ex);
-                handleTransportFailure(ex);
-            }
-        }, "ConnectCommand").start();
-    }
-
-    private void deleteCommand(String endpoint) {
-        new Thread(() -> {
-            try {
-                String base = String.format("http://%s:%d/api/v1", connectedHost, connectedPort);
-                httpRequest("DELETE", base + "/" + endpoint, null);
-            } catch (Exception ex) {
-                Log.e(TAG, "DELETE " + endpoint + " failed", ex);
-                handleTransportFailure(ex);
-            }
-        }, "ConnectCommand").start();
-    }
-
-    private void patchCommand(String endpoint, JSONObject body) {
-        new Thread(() -> {
-            try {
-                String base = String.format("http://%s:%d/api/v1", connectedHost, connectedPort);
-                httpRequest("PATCH", base + "/" + endpoint, body);
-            } catch (Exception ex) {
-                Log.e(TAG, "PATCH " + endpoint + " failed", ex);
                 handleTransportFailure(ex);
             }
         }, "ConnectCommand").start();
@@ -736,7 +659,6 @@ public class ConnectManager {
     }
 
     private void scheduleReconnect() {
-        if (!isEnabled()) return;
         if (!hasLastDevice()) return;
         if (reconnectAttempt >= MAX_RECONNECT_ATTEMPTS) {
             // Max attempts reached - stop reconnecting, require manual reconnect
@@ -760,7 +682,6 @@ public class ConnectManager {
 
     private void attemptReconnect() {
         if (!reconnecting) return;
-        if (!isEnabled()) { reconnecting = false; reconnectNextRetryMillis = 0L; stopReconnectCountdown(); return; }
         if (connectedHost != null) { reconnecting = false; reconnectNextRetryMillis = 0L; stopReconnectCountdown(); return; }
         LastDevice ld = getLastDevice();
         if (ld == null) { reconnecting = false; reconnectNextRetryMillis = 0L; stopReconnectCountdown(); return; }
@@ -801,7 +722,6 @@ public class ConnectManager {
     }
 
     public synchronized void startDiscovery() {
-        if (!isEnabled()) return;
         if (discovering) return;
         discovering = true;
         new Thread(() -> {
@@ -843,7 +763,7 @@ public class ConnectManager {
                         main.post(() -> {
                             for (Listener l : listeners)
                                     l.onDeviceFound(deviceId, name, connectCandidates[0], port);
-                            if (isEnabled() && !expectingClose && connectedHost == null) {
+                            if (!expectingClose && connectedHost == null) {
                                 LastDevice ld = getLastDevice();
                                 if (ld != null && ld.deviceId.equals(deviceId)) {
                                     stopReconnect();

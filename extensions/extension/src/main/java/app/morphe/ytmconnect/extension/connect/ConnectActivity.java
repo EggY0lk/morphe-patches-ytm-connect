@@ -64,22 +64,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
     private final Handler main = new Handler(Looper.getMainLooper());
 
-    /** Last videoId synced to phone's YouTube Music, to avoid re-loading the same video. */
-    private String lastSyncedVideoId = null;
-
-    /** Pending retry to load a video after MediaController connects. */
-    private String pendingSyncedVideoId = null;
-
-    /** Retry runnable for playFromMediaId when MediaController isn't ready yet. */
-    private final Runnable syncRetry = new Runnable() {
-        @Override
-        public void run() {
-            if (pendingSyncedVideoId == null || mediaController == null) return;
-            mediaController.getTransportControls().playFromMediaId(pendingSyncedVideoId, null);
-            pendingSyncedVideoId = null;
-        }
-    };
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -279,7 +263,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
         });
 
         // Auto-connect to the saved device and keep the socket alive via the foreground service.
-        if (manager.isEnabled() && manager.hasLastDevice()) {
+        if (manager.hasLastDevice()) {
             manager.connectLastDevice();
             try {
                 ConnectForegroundService.start(this);
@@ -430,9 +414,6 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
 
     @Override
     public void onDisconnected() {
-        lastSyncedVideoId = null;
-        pendingSyncedVideoId = null;
-        main.removeCallbacks(syncRetry);
         statusView.setText("Disconnected");
         refreshUI();
         // Release MediaController
@@ -498,13 +479,14 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     private void playOnPhone() {
         ConnectManager.PlayerState st = manager.lastState();
         if (st == null || st.song == null || st.song.videoId == null) return;
-        manager.sendPause();
         android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW,
                 android.net.Uri.parse("https://music.youtube.com/watch?v=" + st.song.videoId
                         + "&t=" + st.position));
         i.setPackage(getPackageName());
-        startActivity(i);
-        finish();
+        manager.pauseThen(() -> {
+            startActivity(i);
+            finish();
+        });
     }
 
     private void playOnPc() {
@@ -535,7 +517,7 @@ public class ConnectActivity extends Activity implements ConnectManager.Listener
     /** Entry point called from the patched MusicActivity.onCreate. Starts LAN discovery. */
     public static void install(android.app.Activity activity) {
         ConnectManager manager = ConnectManagerHolder.get(activity.getApplicationContext());
-        if (manager.isEnabled()) {
+        {
             if (manager.hasLastDevice()) {
                 manager.connectLastDevice();
                 try {

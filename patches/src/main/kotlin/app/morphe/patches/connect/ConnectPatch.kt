@@ -9,27 +9,6 @@ import app.morphe.patches.connect.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 private const val CONNECT_ACTIVITY = "app.morphe.ytmconnect.extension.connect.ConnectActivity"
 private const val CONNECT_FOREGROUND_SERVICE = "app.morphe.ytmconnect.extension.connect.ConnectForegroundService"
 
-private val CONNECT_STRINGS = mapOf(
-    "morphe_music_connect_disconnected" to "Disconnected",
-    "morphe_music_connect_no_song" to "No song",
-    "morphe_music_connect_discover" to "Discover players",
-    "morphe_music_connect_discovering" to "Discovering players…",
-    "morphe_music_connect_connect" to "Connect",
-    "morphe_music_connect_connecting" to "Connecting…",
-    "morphe_music_connect_found" to "Found %d player(s)",
-    "morphe_music_connect_connecting_to" to "Connecting to %s…",
-    "morphe_music_connect_connected" to "Connected",
-    "morphe_music_connect_playing" to "Playing",
-    "morphe_music_connect_paused" to "Paused",
-    "morphe_music_connect_enabled_title" to "Enable YouTube Music Connect",
-    "morphe_music_connect_enabled_summary" to "Discover and remote-control Pear Desktop players on your LAN",
-    "morphe_music_connect_disconnect" to "Disconnect",
-    "morphe_music_connect_screen_title" to "YouTube Music Connect",
-    "morphe_music_connect_screen_summary" to "Control Pear Desktop players on your network",
-    "morphe_settings_title" to "Connect settings",
-    "morphe_misc_screen_title" to "Miscellaneous",
-)
-
 /** Connect resources injected into YouTube Music: permissions and the ConnectActivity manifest entry. */
 private val connectResources = patch {
     execute {
@@ -42,8 +21,7 @@ private val connectResources = patch {
                 "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
                 "android.permission.POST_NOTIFICATIONS",
                 "android.permission.ACCESS_NETWORK_STATE",
-                "android.permission.WAKE_LOCK",
-                "android.permission.MEDIA_CONTENT_CONTROL"
+                "android.permission.WAKE_LOCK"
             )
             val existing = manifest.elements("uses-permission")
                     .associateBy { it.attribute("android:name") ?: "" }
@@ -83,17 +61,6 @@ private val connectResources = patch {
                 }
             }
         }
-
-        resourceXml("res/values/strings.xml", copy = false).use { strings ->
-            CONNECT_STRINGS.forEach { (name, value) ->
-                if (strings.resourceOrNull(name) == null) {
-                    strings.root.appendChild("string") {
-                        setAttribute("name", name)
-                        text = value
-                    }
-                }
-            }
-        }
     }
 }
 
@@ -119,7 +86,7 @@ val ezTokenPatch = patch {
 val youTubeMusicConnectPatch = patch(
     name = "YouTube Music Connect",
     description = "Discover Pear Desktop players on the LAN and remote-control playback, queue and volume. " +
-            "Requires the YouTube Music Connect host plugin on the desktop. by EggY0lk",
+            "Requires the API Server plugin in Pear Desktop. by EggY0lk",
 ) {
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
