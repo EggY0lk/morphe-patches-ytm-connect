@@ -3,11 +3,11 @@
 [![GitHub release](https://img.shields.io/github/release/EggY0lk/morphe-patches-ytm-connect.svg?style=for-the-badge&color=1a1b26)](https://github.com/EggY0lk/morphe-patches-ytm-connect/releases/)
 [![GitHub license](https://img.shields.io/github/license/EggY0lk/morphe-patches-ytm-connect.svg?style=for-the-badge&color=1a1b26)](https://github.com/EggY0lk/morphe-patches-ytm-connect/blob/main/LICENSE)
 
-Patches for YouTube Music to enable Spotify Connect-style remote playback control via Pear Desktop on your LAN.
+Patches for YouTube Music to remote-control Pear Desktop over your LAN and hand playback between phone and PC.
 
 ## ❓ About
 
-YouTube Music Connect patches the YouTube Music app to discover Pear Desktop players on your LAN and remote-control playback, queue and volume — no separate app needed. The connect UI appears as a floating button overlay on top of YouTube Music.
+YouTube Music Connect patches the YouTube Music app to control Pear Desktop playback and volume, with no separate app needed. It opens from a draggable button inside YouTube Music.
 
 ## How to use these patches
 
@@ -17,17 +17,26 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
+The patch targets YouTube Music **9.35.54**. Other versions are not supported.
+
 ## 🔗 Using with Pear Desktop
 
-YouTube Music Connect works alongside Pear Desktop to give you Spotify Connect-style remote playback control over your LAN.
+1. **Install Pear Desktop** from the [releases page](https://github.com/pear-devs/pear-desktop/releases), Scoop (`scoop install extras/pear-desktop`) or Winget (`winget install pear-devs.pear-desktop`).
+2. **Enable the API Server plugin** in Pear Desktop. The default port is `26538`.
+3. **Join the same network** with your phone and PC.
+4. **Open YouTube Music** and tap the ⇆ button.
+5. **Connect** to a discovered player, or enter the PC's IP address and port under **Manual connection**. Allow the phone on the PC if prompted.
+6. **Control or transfer** playback. Use **Play on this phone** or **Play on PC** to hand it over.
 
-1. **Install Pear Desktop** — grab it from the [Pear Desktop releases](https://github.com/pear-devs/pear-desktop/releases) or install via Scoop (`scoop install extras/pear-desktop`) / Winget (`winget install pear-devs.pear-desktop`).
-2. **Enable the HTTP API** — in Pear Desktop settings, turn on the API server / LAN sync so playback, queue and volume can be controlled over your local network.
-3. **Same network** — connect your Android phone (running the patched YouTube Music) and your PC (running Pear Desktop) to the same Wi-Fi / LAN.
-4. **Open YouTube Music** — the patch adds a floating connect button overlay on top of YouTube Music, and Pear Desktop players on your LAN are discovered automatically.
-5. **Control playback** — play/pause, skip, manage the queue and adjust volume from the overlay or Pear Desktop. YouTube Music stays in-app on your phone.
+No overlay permission is needed.
 
-> **Note:** Opening links in-app is not sync. Sync means LAN-based playback, queue and volume control through Pear Desktop's HTTP API — overlay permission and enable toggle are not required.
+## ⚠️ Limitations
+
+- **No seamless sync.** Playback doesn't move between devices on its own. You have to tap **Play on this phone** or **Play on PC**.
+- **Current track only.** The queue isn't transferred.
+- **Play on PC may pick a different version**, because it searches by title and artist.
+- **LAN only.** Both devices must be on the same network.
+- **Auto-discovery needs a Pear Desktop build that includes it.** Official Pear Desktop doesn't yet, so use **Manual connection**.
 
 ## 🩹 Patches list
 
@@ -43,17 +52,16 @@ YouTube Music Connect works alongside Pear Desktop to give you Spotify Connect-s
 
 - Run `./gradlew buildAndroid`
 - The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
-- Patch the mpp file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop)
-  like any other patch bundle.
+- Patch the mpp file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop) like any other patch bundle.
 
 See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
 
 ## 🙏 Credits
 
-- [Pear Desktop](https://github.com/pear-devs/pear-desktop) by pear-devs — desktop YouTube Music client exposing the LAN HTTP API used for playback/queue/volume sync.
-- [Morphe](https://morphe.software) · [Morphe Manager](https://github.com/MorpheApp/morphe-manager) · [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop) by MorpheApp — patching framework and tooling used to build and apply the `.mpp` patch bundles.
-- [YouTube Music](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) by Google LLC — the app being patched. Trademarks belong to their respective owners.
-- [YouTube Music Connect](https://github.com/EggY0lk/morphe-patches-ytm-connect) — these patches.
+- [Pear Desktop](https://github.com/pear-devs/pear-desktop) by pear-devs: desktop YouTube Music client exposing the LAN HTTP API used for playback and volume control.
+- [Morphe](https://morphe.software) · [Morphe Manager](https://github.com/MorpheApp/morphe-manager) · [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop) by MorpheApp: patching framework and tooling.
+- [YouTube Music](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music) by Google LLC: the app being patched. Trademarks belong to their respective owners.
+- [YouTube Music Connect](https://github.com/EggY0lk/morphe-patches-ytm-connect): these patches.
 
 ## 📜 License
 
